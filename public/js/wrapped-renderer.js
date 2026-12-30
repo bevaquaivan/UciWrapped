@@ -1,8 +1,9 @@
 // ==========================================================================
 // Uciron TCG Wrapped 2026 — Motor de Renderizado Canvas (1080×1920 · 3 Estilos)
-// 1. Destello Ucirón  (Paleta 01: #0F0627, #3E44FB -> #C63FF2 -> #FF51FF)
-// 2. Edición Dorada   (Paleta Concursos: #F6BE45 -> #FF1DB9)
-// 3. Modo Análisis    (Plantilla Análisis: #0047FF -> #3DFF5C, #FDE047)
+// Tipografía grande, amena y legible en pantallas de celular / WhatsApp.
+// 1. Clásico      (Paleta 01: #0F0627, #3E44FB -> #C63FF2 -> #FF51FF)
+// 2. Duelo 26/27  (Paleta Concursos: #F6BE45 -> #FF1DB9)
+// 3. Ficha Pro    (Paleta Análisis: #0047FF -> #3DFF5C, #FDE047)
 // ==========================================================================
 
 import { loadCanvasImage } from './tcgdex.js';
@@ -57,9 +58,6 @@ function strokeRoundedRect(ctx, x, y, w, h, r, strokeStyle, lineWidth = 2) {
   ctx.restore();
 }
 
-/**
- * Dibuja texto ajustando el tamaño de fuente si supera maxWidth.
- */
 function drawFittedText(ctx, text, x, y, {
   fontFamily = FONT_DISPLAY,
   weight = 400,
@@ -94,14 +92,11 @@ function drawFittedText(ctx, text, x, y, {
   return size;
 }
 
-/**
- * Envuelve texto en múltiples líneas (máximo maxLines) y devuelve la altura total usada.
- */
 function drawWrappedText(ctx, text, x, y, {
   fontFamily = FONT_BODY,
   weight = 700,
-  size = 28,
-  lineHeight = 36,
+  size = 32,
+  lineHeight = 40,
   maxWidth = 420,
   maxLines = 2,
   color = '#FAFAFF',
@@ -127,7 +122,6 @@ function drawWrappedText(ctx, text, x, y, {
       lines.push(current);
       current = words[i];
       if (lines.length === maxLines - 1) {
-        // Juntar el resto en la última línea y truncar con elipsis si sobra
         const remainder = words.slice(i).join(' ');
         let last = remainder;
         while (ctx.measureText(`${last}…`).width > maxWidth && last.length > 3) {
@@ -147,10 +141,6 @@ function drawWrappedText(ctx, text, x, y, {
   return lines.length * lineHeight;
 }
 
-/**
- * Dibuja una carta Pokémon oficial dentro de un rectángulo redondeado con sombra suave y brillo sutil.
- * Si no hay imagen (carta manual sin foto), dibuja una lámina coleccionista estilizada con el logo circular.
- */
 function drawPokemonCard(ctx, img, cardMeta, x, y, w, h, {
   radius = 22,
   borderGradient = null,
@@ -160,23 +150,20 @@ function drawPokemonCard(ctx, img, cardMeta, x, y, w, h, {
 } = {}) {
   ctx.save();
 
-  // Sombra de elevación
   ctx.save();
   ctx.shadowColor = shadowColor;
-  ctx.shadowBlur = 44;
-  ctx.shadowOffsetY = 20;
+  ctx.shadowBlur = 42;
+  ctx.shadowOffsetY = 18;
   roundRectPath(ctx, x, y, w, h, radius);
   ctx.fillStyle = '#0D091D';
   ctx.fill();
   ctx.restore();
 
-  // Recorte y dibujo de carta
   ctx.save();
   roundRectPath(ctx, x, y, w, h, radius);
   ctx.clip();
 
   if (img) {
-    // Cover limpio respetando proporción de carta TCG (63x88)
     const imgRatio = img.width / img.height;
     const boxRatio = w / h;
     let dw = w;
@@ -194,16 +181,14 @@ function drawPokemonCard(ctx, img, cardMeta, x, y, w, h, {
     }
     ctx.drawImage(img, dx, dy, dw, dh);
 
-    // Brillo diagonal holográfico muy sutil (no tapa el arte)
     const sheen = ctx.createLinearGradient(x, y, x + w, y + h);
-    sheen.addColorStop(0, 'rgba(255, 255, 255, 0.14)');
-    sheen.addColorStop(0.28, 'rgba(255, 255, 255, 0.02)');
-    sheen.addColorStop(0.6, 'rgba(255, 255, 255, 0)');
-    sheen.addColorStop(1, 'rgba(255, 255, 255, 0.08)');
+    sheen.addColorStop(0, 'rgba(255, 255, 255, 0.12)');
+    sheen.addColorStop(0.3, 'rgba(255, 255, 255, 0.02)');
+    sheen.addColorStop(0.65, 'rgba(255, 255, 255, 0)');
+    sheen.addColorStop(1, 'rgba(255, 255, 255, 0.07)');
     ctx.fillStyle = sheen;
     ctx.fillRect(x, y, w, h);
   } else {
-    // Fallback elegante cuando el usuario cargó solo texto sin foto
     const bg = ctx.createLinearGradient(x, y, x + w, y + h);
     bg.addColorStop(0, '#1D1247');
     bg.addColorStop(0.55, '#120A2A');
@@ -212,31 +197,31 @@ function drawPokemonCard(ctx, img, cardMeta, x, y, w, h, {
     ctx.fillRect(x, y, w, h);
 
     if (fallbackLogo) {
-      const logoSize = Math.min(w, h) * 0.44;
+      const logoSize = Math.min(w, h) * 0.42;
       ctx.save();
       ctx.globalAlpha = 0.85;
-      ctx.drawImage(fallbackLogo, x + (w - logoSize) / 2, y + h * 0.2, logoSize, logoSize);
+      ctx.drawImage(fallbackLogo, x + (w - logoSize) / 2, y + h * 0.18, logoSize, logoSize);
       ctx.restore();
     }
 
     drawWrappedText(ctx, (cardMeta?.name || 'CARTA SECRETA').toUpperCase(), x + w / 2, y + h * 0.72, {
       fontFamily: FONT_DISPLAY,
       weight: 400,
-      size: Math.round(w * 0.085),
-      lineHeight: Math.round(w * 0.11),
-      maxWidth: w - 36,
+      size: Math.round(w * 0.095),
+      lineHeight: Math.round(w * 0.115),
+      maxWidth: w - 34,
       maxLines: 2,
       color: '#FAFAFF',
       align: 'center',
     });
 
     if (cardMeta?.setName) {
-      drawFittedText(ctx, cardMeta.setName, x + w / 2, y + h * 0.88, {
+      drawFittedText(ctx, cardMeta.setName, x + w / 2, y + h * 0.89, {
         fontFamily: FONT_BODY,
-        weight: 600,
-        maxSize: Math.round(w * 0.062),
-        minSize: 16,
-        maxWidth: w - 36,
+        weight: 700,
+        maxSize: Math.round(w * 0.07),
+        minSize: 20,
+        maxWidth: w - 34,
         color: accentColor,
         align: 'center',
       });
@@ -244,7 +229,6 @@ function drawPokemonCard(ctx, img, cardMeta, x, y, w, h, {
   }
   ctx.restore();
 
-  // Borde nítido exterior
   strokeRoundedRect(
     ctx,
     x,
@@ -259,9 +243,6 @@ function drawPokemonCard(ctx, img, cardMeta, x, y, w, h, {
   ctx.restore();
 }
 
-/**
- * Dibuja el logo oficial Uciron mono-blanco SIN SOMBRA (regla de marca uciron-memoria).
- */
 function drawCleanLogo(ctx, img, centerX, topY, targetHeight) {
   if (!img) return;
   const ratio = img.width / img.height;
@@ -274,9 +255,6 @@ function drawCleanLogo(ctx, img, centerX, topY, targetHeight) {
   ctx.restore();
 }
 
-/**
- * Dibuja fondo atmosférico difuminado con el arte de la carta + bokeh suave (regla uciron-memoria).
- */
 function drawBlurredCardBackdrop(ctx, cardImg, opacity = 0.2) {
   if (!cardImg) return;
   ctx.save();
@@ -284,7 +262,6 @@ function drawBlurredCardBackdrop(ctx, cardImg, opacity = 0.2) {
   if ('filter' in ctx) {
     ctx.filter = 'blur(46px) saturate(1.25)';
   }
-  // Escalar cubriendo todo el lienzo 1080x1920
   const scale = Math.max(CANVAS_W / cardImg.width, CANVAS_H / cardImg.height) * 1.12;
   const dw = cardImg.width * scale;
   const dh = cardImg.height * scale;
@@ -318,10 +295,9 @@ function formatCardSubtitle(card) {
 }
 
 // ==========================================================================
-// DISEÑO 1: DESTELLO UCIRÓN (Paleta 01 Oficial · Carta Protagonista)
+// DISEÑO 1: CLÁSICO (Paleta 01 Oficial · Carta Protagonista)
 // ==========================================================================
 function renderDestello(ctx, data, assets) {
-  // Base oscura Paleta 01
   const bgGrad = ctx.createLinearGradient(0, 0, 0, CANVAS_H);
   bgGrad.addColorStop(0, '#130833');
   bgGrad.addColorStop(0.5, '#0F0627');
@@ -329,85 +305,60 @@ function renderDestello(ctx, data, assets) {
   ctx.fillStyle = bgGrad;
   ctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
 
-  // Arte de la carta difuminado muy sutil
   drawBlurredCardBackdrop(ctx, assets.bestCardImg, 0.22);
 
-  // Velo oscuro para garantizar contraste alto
   const veil = ctx.createLinearGradient(0, 0, 0, CANVAS_H);
-  veil.addColorStop(0, 'rgba(15, 6, 39, 0.72)');
-  veil.addColorStop(0.45, 'rgba(15, 6, 39, 0.56)');
-  veil.addColorStop(1, 'rgba(11, 10, 19, 0.88)');
+  veil.addColorStop(0, 'rgba(15, 6, 39, 0.74)');
+  veil.addColorStop(0.45, 'rgba(15, 6, 39, 0.58)');
+  veil.addColorStop(1, 'rgba(11, 10, 19, 0.9)');
   ctx.fillStyle = veil;
   ctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
 
-  // Resplandores oficiales #3E44FB y #C63FF2 + bokeh suave
   drawBokehOrbs(ctx, [
     [180, 260, 440, '#3E44FB', 0.42],
     [920, 740, 460, '#C63FF2', 0.34],
-    [540, 720, 390, '#FF51FF', 0.22],
+    [540, 720, 390, '#FF51FF', 0.2],
     [190, 1560, 380, '#3E44FB', 0.26],
     [890, 1740, 340, '#C63FF2', 0.24],
-    [220, 520, 24, '#E098FF', 0.26],
-    [870, 460, 18, '#F4DEFF', 0.22],
-    [820, 1020, 28, '#3E44FB', 0.3],
-    [160, 980, 16, '#FF51FF', 0.28],
   ]);
 
   // Logo oficial mono-blanco SIN SOMBRA
-  drawCleanLogo(ctx, assets.logos.monoWhite, CANVAS_W / 2, 74, 78);
+  drawCleanLogo(ctx, assets.logos.monoWhite, CANVAS_W / 2, 66, 76);
 
-  // Pill superior WRAPPED 2026
-  const pillW = 390;
-  const pillH = 48;
-  const pillX = (CANVAS_W - pillW) / 2;
-  const pillY = 174;
-  const brandGrad = ctx.createLinearGradient(pillX, pillY, pillX + pillW, pillY);
-  brandGrad.addColorStop(0, '#3E44FB');
-  brandGrad.addColorStop(0.55, '#C63FF2');
-  brandGrad.addColorStop(1, '#FF51FF');
-  fillRoundedRect(ctx, pillX, pillY, pillW, pillH, 999, 'rgba(20, 12, 50, 0.78)');
-  strokeRoundedRect(ctx, pillX, pillY, pillW, pillH, 999, brandGrad, 2.4);
-  drawFittedText(ctx, 'UCIRÓN WRAPPED · 2026', CANVAS_W / 2, pillY + 32, {
-    fontFamily: FONT_BODY,
-    weight: 700,
-    maxSize: 25,
-    color: '#F4DEFF',
-  });
-
-  // Nombre del entrenador y arquetipo
-  drawFittedText(ctx, data.trainerName, CANVAS_W / 2, 294, {
+  // Nombre grande + subtítulo ameno
+  drawFittedText(ctx, data.trainerName, CANVAS_W / 2, 224, {
     fontFamily: FONT_DISPLAY,
     weight: 400,
-    maxSize: 68,
-    minSize: 38,
+    maxSize: 78,
+    minSize: 44,
     maxWidth: 920,
     color: '#FAFAFF',
     uppercase: true,
     shadow: true,
   });
 
-  drawFittedText(ctx, `${data.archetype.title}  ·  ${data.tenureShort}`, CANVAS_W / 2, 344, {
+  drawFittedText(ctx, `MI 2026 EN UCIRÓN  ·  ${data.archetype.title}`, CANVAS_W / 2, 276, {
     fontFamily: FONT_BODY,
     weight: 700,
-    maxSize: 28,
-    minSize: 20,
+    maxSize: 32,
+    minSize: 24,
     maxWidth: 920,
     color: '#E098FF',
   });
 
   // Etiqueta carta protagonista
-  drawFittedText(ctx, 'MI MEJOR CARTA DEL 2026', CANVAS_W / 2, 404, {
+  drawFittedText(ctx, 'MI MEJOR CARTA DEL 2026', CANVAS_W / 2, 338, {
     fontFamily: FONT_BODY,
-    weight: 700,
-    maxSize: 25,
+    weight: 800,
+    maxSize: 30,
     color: '#F6BE45',
   });
 
-  // Carta protagonista centrada (430 × 600)
-  const cardW = 430;
-  const cardH = 600;
+  // Carta protagonista (412 × 574)
+  const cardW = 412;
+  const cardH = 574;
   const cardX = (CANVAS_W - cardW) / 2;
-  const cardY = 426;
+  const cardY = 362;
   const cardBorder = ctx.createLinearGradient(cardX, cardY, cardX + cardW, cardY + cardH);
   cardBorder.addColorStop(0, '#E098FF');
   cardBorder.addColorStop(0.5, '#3E44FB');
@@ -421,12 +372,12 @@ function renderDestello(ctx, data, assets) {
     accentColor: '#E098FF',
   });
 
-  // Nombre y detalles de la mejor carta
-  drawFittedText(ctx, data.bestCard?.name || 'Mi carta del año', CANVAS_W / 2, 1084, {
+  // Nombre y detalle de la mejor carta (grandes y claros)
+  drawFittedText(ctx, data.bestCard?.name || 'Mi carta del año', CANVAS_W / 2, 996, {
     fontFamily: FONT_DISPLAY,
     weight: 400,
-    maxSize: 44,
-    minSize: 26,
+    maxSize: 50,
+    minSize: 30,
     maxWidth: 920,
     color: '#FAFAFF',
     uppercase: true,
@@ -434,170 +385,166 @@ function renderDestello(ctx, data, assets) {
   });
 
   const bestMetaLine = [formatCardSubtitle(data.bestCard), data.howGotLabel].filter(Boolean).join(' · ');
-  drawFittedText(ctx, bestMetaLine || 'Temporada 2026', CANVAS_W / 2, 1126, {
+  drawFittedText(ctx, bestMetaLine || 'Temporada 2026', CANVAS_W / 2, 1042, {
     fontFamily: FONT_BODY,
-    weight: 600,
-    maxSize: 26,
-    minSize: 18,
+    weight: 700,
+    maxSize: 30,
+    minSize: 24,
     maxWidth: 920,
-    color: '#D8D3F0',
+    color: '#E3DDF7',
   });
 
-  // 3 tarjetas de stats clave
-  const statY = 1166;
-  const statH = 162;
-  const gap = 20;
-  const statW = (928 - gap * 2) / 3;
-  const startX = 76;
+  // Grilla 2×2 amplia y super legible (en vez de 3 columnas chicas)
+  const gridX = 74;
+  const boxGap = 24;
+  const boxW = (932 - boxGap) / 2;
 
-  const stats = [
-    { label: 'SOBRES ABIERTOS', value: data.packsLabel, sub: data.packsSub, accent: '#E098FF' },
-    { label: 'EN LA COMUNIDAD', value: data.joinMonthShort, sub: data.tenureDetail, accent: '#F6BE45' },
-    { label: 'SET FAVORITO', value: data.favSet, sub: data.profileLabel, accent: '#3DFF5C' },
+  // Fila 1: Sobres + Mes de ingreso
+  const row1Y = 1084;
+  const row1H = 148;
+  const row1Cards = [
+    { x: gridX, label: 'ESTE AÑO ABRÍ...', value: data.packsLabel, accent: '#E098FF' },
+    { x: gridX + boxW + boxGap, label: 'ME SUMÉ EN...', value: data.joinMonthLabel, accent: '#F6BE45' },
   ];
 
-  stats.forEach((st, i) => {
-    const sx = startX + i * (statW + gap);
-    fillRoundedRect(ctx, sx, statY, statW, statH, 20, 'rgba(20, 13, 48, 0.84)');
-    strokeRoundedRect(ctx, sx, statY, statW, statH, 20, 'rgba(224, 152, 255, 0.28)', 1.8);
+  row1Cards.forEach((c) => {
+    fillRoundedRect(ctx, c.x, row1Y, boxW, row1H, 22, 'rgba(20, 13, 48, 0.86)');
+    strokeRoundedRect(ctx, c.x, row1Y, boxW, row1H, 22, 'rgba(224, 152, 255, 0.32)', 2);
 
-    drawFittedText(ctx, st.label, sx + statW / 2, statY + 38, {
+    drawFittedText(ctx, c.label, c.x + boxW / 2, row1Y + 50, {
       fontFamily: FONT_BODY,
-      weight: 700,
-      maxSize: 22,
-      minSize: 17,
-      maxWidth: statW - 22,
-      color: st.accent,
+      weight: 800,
+      maxSize: 28,
+      minSize: 24,
+      maxWidth: boxW - 36,
+      color: c.accent,
     });
 
-    // Mantener siempre Marcellus en MAYÚSCULAS para coherencia de marca
-    const valStr = String(st.value || '').toUpperCase();
-    if (valStr.length > 13) {
-      drawWrappedText(ctx, valStr, sx + statW / 2, statY + 78, {
-        fontFamily: FONT_DISPLAY,
-        weight: 400,
-        size: 25,
-        lineHeight: 30,
-        maxWidth: statW - 24,
-        maxLines: 2,
-        color: '#FAFAFF',
-        align: 'center',
-      });
-    } else {
-      drawFittedText(ctx, valStr, sx + statW / 2, statY + 96, {
-        fontFamily: FONT_DISPLAY,
-        weight: 400,
-        maxSize: 34,
-        minSize: 22,
-        maxWidth: statW - 24,
-        color: '#FAFAFF',
-        uppercase: true,
-      });
-    }
-
-    drawFittedText(ctx, st.sub, sx + statW / 2, statY + 142, {
-      fontFamily: FONT_BODY,
-      weight: 600,
-      maxSize: 21,
-      minSize: 16,
-      maxWidth: statW - 22,
-      color: '#C7C0E6',
+    drawFittedText(ctx, c.value, c.x + boxW / 2, row1Y + 114, {
+      fontFamily: FONT_DISPLAY,
+      weight: 400,
+      maxSize: 44,
+      minSize: 28,
+      maxWidth: boxW - 36,
+      color: '#FAFAFF',
+      uppercase: true,
     });
   });
 
-  // Panel horizontal Objetivo 2027
-  const wishY = 1358;
-  const wishH = 248;
-  fillRoundedRect(ctx, 76, wishY, 928, wishH, 24, 'rgba(18, 11, 44, 0.88)');
-  const wishBorder = ctx.createLinearGradient(76, wishY, 1004, wishY + wishH);
-  wishBorder.addColorStop(0, 'rgba(62, 68, 251, 0.72)');
-  wishBorder.addColorStop(1, 'rgba(255, 81, 255, 0.72)');
-  strokeRoundedRect(ctx, 76, wishY, 928, wishH, 24, wishBorder, 2);
+  // Fila 2: Set favorito + Estilo
+  const row2Y = 1254;
+  const row2H = 138;
+  const row2Cards = [
+    { x: gridX, label: 'MI SET FAVORITO', value: data.favSet, accent: '#3DFF5C' },
+    { x: gridX + boxW + boxGap, label: 'MI ESTILO TCG', value: data.profileLabel, accent: '#E098FF' },
+  ];
 
-  drawPokemonCard(ctx, assets.wishCardImg, data.wishCard, 104, wishY + 22, 146, 204, {
+  row2Cards.forEach((c) => {
+    fillRoundedRect(ctx, c.x, row2Y, boxW, row2H, 22, 'rgba(20, 13, 48, 0.86)');
+    strokeRoundedRect(ctx, c.x, row2Y, boxW, row2H, 22, 'rgba(224, 152, 255, 0.28)', 2);
+
+    drawFittedText(ctx, c.label, c.x + boxW / 2, row2Y + 48, {
+      fontFamily: FONT_BODY,
+      weight: 800,
+      maxSize: 27,
+      minSize: 23,
+      maxWidth: boxW - 36,
+      color: c.accent,
+    });
+
+    drawFittedText(ctx, c.value, c.x + boxW / 2, row2Y + 106, {
+      fontFamily: FONT_DISPLAY,
+      weight: 400,
+      maxSize: 38,
+      minSize: 24,
+      maxWidth: boxW - 36,
+      color: '#FAFAFF',
+      uppercase: true,
+    });
+  });
+
+  // Panel horizontal Objetivo 2027 (grande y limpio)
+  const wishY = 1418;
+  const wishH = 226;
+  fillRoundedRect(ctx, 74, wishY, 932, wishH, 24, 'rgba(18, 11, 44, 0.9)');
+  const wishBorder = ctx.createLinearGradient(74, wishY, 1006, wishY + wishH);
+  wishBorder.addColorStop(0, 'rgba(62, 68, 251, 0.8)');
+  wishBorder.addColorStop(1, 'rgba(255, 81, 255, 0.8)');
+  strokeRoundedRect(ctx, 74, wishY, 932, wishH, 24, wishBorder, 2.2);
+
+  drawPokemonCard(ctx, assets.wishCardImg, data.wishCard, 102, wishY + 18, 136, 190, {
     radius: 13,
-    borderGradient: 'rgba(246, 190, 69, 0.75)',
+    borderGradient: 'rgba(246, 190, 69, 0.8)',
     shadowColor: 'rgba(0, 0, 0, 0.5)',
     fallbackLogo: assets.logos.circleNeg,
     accentColor: '#F6BE45',
   });
 
-  drawFittedText(ctx, 'OBJETIVO PARA EL 2027', 284, wishY + 62, {
+  drawFittedText(ctx, 'EN 2027 VOY POR...', 274, wishY + 66, {
     fontFamily: FONT_BODY,
-    weight: 700,
-    maxSize: 24,
-    maxWidth: 680,
+    weight: 800,
+    maxSize: 30,
+    maxWidth: 696,
     color: '#F6BE45',
     align: 'left',
   });
 
-  drawFittedText(ctx, data.wishCard?.name || 'Carta soñada 2027', 284, wishY + 116, {
+  drawFittedText(ctx, data.wishCard?.name || 'Carta soñada 2027', 274, wishY + 132, {
     fontFamily: FONT_DISPLAY,
     weight: 400,
-    maxSize: 42,
-    minSize: 25,
-    maxWidth: 680,
+    maxSize: 50,
+    minSize: 30,
+    maxWidth: 696,
     color: '#FAFAFF',
     align: 'left',
     uppercase: true,
   });
 
-  drawFittedText(ctx, formatCardSubtitle(data.wishCard) || 'En la mira para el próximo año', 284, wishY + 158, {
+  drawFittedText(ctx, formatCardSubtitle(data.wishCard) || 'Próximo objetivo', 274, wishY + 182, {
     fontFamily: FONT_BODY,
-    weight: 600,
-    maxSize: 26,
-    minSize: 18,
-    maxWidth: 680,
-    color: '#D8D3F0',
+    weight: 700,
+    maxSize: 30,
+    minSize: 23,
+    maxWidth: 696,
+    color: '#E0D9F6',
     align: 'left',
   });
 
-  drawFittedText(ctx, `Perfil: ${data.profileLabel} · ${data.archetype.tagline}`, 284, wishY + 206, {
+  // Mejor momento + pie grande
+  drawFittedText(ctx, 'LO MEJOR DEL AÑO FUE...', CANVAS_W / 2, 1696, {
     fontFamily: FONT_BODY,
-    weight: 600,
-    maxSize: 23,
-    minSize: 17,
-    maxWidth: 680,
+    weight: 800,
+    maxSize: 27,
     color: '#E098FF',
-    align: 'left',
   });
 
-  // Mejor momento comunitario
-  drawFittedText(ctx, 'MI MEJOR MOMENTO DEL AÑO', CANVAS_W / 2, 1666, {
+  drawFittedText(ctx, `“${data.momentLabel}”`, CANVAS_W / 2, 1748, {
     fontFamily: FONT_BODY,
     weight: 700,
-    maxSize: 23,
-    color: '#B9B2DF',
-  });
-
-  drawFittedText(ctx, `“${data.momentLabel}”`, CANVAS_W / 2, 1714, {
-    fontFamily: FONT_BODY,
-    weight: 700,
-    maxSize: 31,
-    minSize: 22,
-    maxWidth: 920,
+    maxSize: 36,
+    minSize: 26,
+    maxWidth: 930,
     color: '#FAFAFF',
   });
 
-  // Línea firma y pie
-  const lineGrad = ctx.createLinearGradient(180, 1764, 900, 1764);
+  const lineGrad = ctx.createLinearGradient(160, 1788, 920, 1788);
   lineGrad.addColorStop(0, 'rgba(62, 68, 251, 0)');
   lineGrad.addColorStop(0.25, '#3E44FB');
   lineGrad.addColorStop(0.75, '#C63FF2');
   lineGrad.addColorStop(1, 'rgba(255, 81, 255, 0)');
   ctx.fillStyle = lineGrad;
-  ctx.fillRect(180, 1762, 720, 3);
+  ctx.fillRect(160, 1786, 760, 3);
 
-  drawFittedText(ctx, 'COMUNIDAD WHATSAPP UCIRÓN TCG  ·  WWW.UCIRONTCG.AR', CANVAS_W / 2, 1818, {
+  drawFittedText(ctx, 'UCIRÓN TCG  ·  WWW.UCIRONTCG.AR', CANVAS_W / 2, 1844, {
     fontFamily: FONT_BODY,
-    weight: 700,
-    maxSize: 25,
-    color: '#D5CEF0',
+    weight: 800,
+    maxSize: 30,
+    color: '#E5DFF7',
   });
 }
 
 // ==========================================================================
-// DISEÑO 2: EDICIÓN DORADA (Paleta Concursos #F6BE45 -> #FF1DB9 · Duelo 2026 vs 2027)
+// DISEÑO 2: DUELO 26/27 (Paleta Concursos #F6BE45 -> #FF1DB9)
 // ==========================================================================
 function renderDorada(ctx, data, assets) {
   const bgGrad = ctx.createLinearGradient(0, 0, CANVAS_W, CANVAS_H);
@@ -612,42 +559,38 @@ function renderDorada(ctx, data, assets) {
   const veil = ctx.createLinearGradient(0, 0, 0, CANVAS_H);
   veil.addColorStop(0, 'rgba(22, 8, 34, 0.78)');
   veil.addColorStop(0.5, 'rgba(17, 7, 28, 0.66)');
-  veil.addColorStop(1, 'rgba(15, 7, 20, 0.9)');
+  veil.addColorStop(1, 'rgba(15, 7, 20, 0.92)');
   ctx.fillStyle = veil;
   ctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
 
-  // Auras dorado + magenta oficiales de Paleta Concursos
   drawBokehOrbs(ctx, [
     [900, 220, 440, '#F6BE45', 0.34],
     [160, 760, 440, '#FF1DB9', 0.3],
     [880, 1280, 400, '#F6BE45', 0.2],
     [220, 1740, 380, '#FF1DB9', 0.25],
-    [540, 460, 22, '#F6BE45', 0.3],
-    [130, 1100, 18, '#FF1DB9', 0.28],
   ]);
 
-  // Marco editorial dorado sutil
   const frameGrad = ctx.createLinearGradient(44, 44, 1036, 1876);
-  frameGrad.addColorStop(0, 'rgba(246, 190, 69, 0.68)');
-  frameGrad.addColorStop(0.5, 'rgba(255, 29, 185, 0.45)');
-  frameGrad.addColorStop(1, 'rgba(246, 190, 69, 0.68)');
-  strokeRoundedRect(ctx, 44, 44, CANVAS_W - 88, CANVAS_H - 88, 30, frameGrad, 2.2);
+  frameGrad.addColorStop(0, 'rgba(246, 190, 69, 0.72)');
+  frameGrad.addColorStop(0.5, 'rgba(255, 29, 185, 0.5)');
+  frameGrad.addColorStop(1, 'rgba(246, 190, 69, 0.72)');
+  strokeRoundedRect(ctx, 44, 44, CANVAS_W - 88, CANVAS_H - 88, 30, frameGrad, 2.4);
 
-  // Encabezado asimétrico + sello circular oficial Uciron
-  drawFittedText(ctx, 'EDICIÓN COLECCIONISTA  ·  WRAPPED 2026', 88, 122, {
+  // Encabezado + sello circular oficial
+  drawFittedText(ctx, 'MI 2026 EN UCIRÓN', 84, 118, {
     fontFamily: FONT_BODY,
-    weight: 700,
-    maxSize: 25,
+    weight: 800,
+    maxSize: 30,
     maxWidth: 700,
     color: '#F6BE45',
     align: 'left',
   });
 
-  drawFittedText(ctx, data.trainerName, 88, 206, {
+  drawFittedText(ctx, data.trainerName, 84, 204, {
     fontFamily: FONT_DISPLAY,
     weight: 400,
-    maxSize: 68,
-    minSize: 38,
+    maxSize: 74,
+    minSize: 42,
     maxWidth: 700,
     color: '#FAFAFF',
     align: 'left',
@@ -655,202 +598,184 @@ function renderDorada(ctx, data, assets) {
     shadow: true,
   });
 
-  // Medalla de arquetipo dorada-magenta
-  const badgeW = 490;
-  const badgeH = 54;
-  const badgeGrad = ctx.createLinearGradient(88, 234, 88 + badgeW, 288);
+  // Medalla de título dorada-magenta
+  const badgeW = 520;
+  const badgeH = 58;
+  const badgeGrad = ctx.createLinearGradient(84, 228, 84 + badgeW, 286);
   badgeGrad.addColorStop(0, '#F6BE45');
   badgeGrad.addColorStop(1, '#FF1DB9');
-  fillRoundedRect(ctx, 88, 234, badgeW, badgeH, 999, badgeGrad);
-  drawFittedText(ctx, data.archetype.title, 88 + badgeW / 2, 270, {
+  fillRoundedRect(ctx, 84, 228, badgeW, badgeH, 999, badgeGrad);
+  drawFittedText(ctx, data.archetype.title, 84 + badgeW / 2, 268, {
     fontFamily: FONT_BODY,
     weight: 800,
-    maxSize: 26,
-    minSize: 18,
+    maxSize: 30,
+    minSize: 22,
     maxWidth: badgeW - 36,
     color: '#11071C',
     uppercase: true,
   });
 
-  // Sello circular oficial (sin sombra pesada, limpio)
   if (assets.logos.circleNeg) {
     ctx.save();
-    ctx.drawImage(assets.logos.circleNeg, 832, 92, 166, 166);
+    ctx.drawImage(assets.logos.circleNeg, 824, 88, 174, 174);
     ctx.restore();
   }
 
-  // Subtítulo del duelo de cartas
-  drawFittedText(ctx, 'LO QUE LOGRÉ EN 2026  VS  MI OBJETIVO 2027', CANVAS_W / 2, 356, {
-    fontFamily: FONT_BODY,
-    weight: 700,
-    maxSize: 26,
-    color: '#F5D8FF',
-  });
+  // Dos vidrieras lado a lado (2026 vs 2027)
+  const panelY = 324;
+  const panelW = 446;
+  const panelH = 738;
 
-  // Dos vidrieras lado a lado (x=82 y x=558, ancho 440 cada una)
-  const panelY = 386;
-  const panelW = 440;
-  const panelH = 716;
+  // --- Izquierda: MI HIT DEL 2026 ---
+  fillRoundedRect(ctx, 78, panelY, panelW, panelH, 26, 'rgba(30, 14, 42, 0.86)');
+  strokeRoundedRect(ctx, 78, panelY, panelW, panelH, 26, 'rgba(246, 190, 69, 0.72)', 2.4);
 
-  // --- Izquierda: HIT 2026 ---
-  fillRoundedRect(ctx, 82, panelY, panelW, panelH, 26, 'rgba(30, 14, 42, 0.84)');
-  strokeRoundedRect(ctx, 82, panelY, panelW, panelH, 26, 'rgba(246, 190, 69, 0.65)', 2.2);
-
-  fillRoundedRect(ctx, 112, panelY + 20, 198, 42, 999, '#F6BE45');
-  drawFittedText(ctx, 'HIT DEL 2026', 112 + 99, panelY + 49, {
+  fillRoundedRect(ctx, 108, panelY + 20, 250, 48, 999, '#F6BE45');
+  drawFittedText(ctx, 'MI HIT DEL 2026', 108 + 125, panelY + 54, {
     fontFamily: FONT_BODY,
     weight: 800,
-    maxSize: 23,
+    maxSize: 28,
     color: '#12071E',
   });
 
-  drawPokemonCard(ctx, assets.bestCardImg, data.bestCard, 118, panelY + 78, 368, 514, {
+  drawPokemonCard(ctx, assets.bestCardImg, data.bestCard, 117, panelY + 86, 368, 514, {
     radius: 20,
-    borderGradient: 'rgba(246, 190, 69, 0.82)',
+    borderGradient: 'rgba(246, 190, 69, 0.85)',
     shadowColor: 'rgba(0, 0, 0, 0.65)',
     fallbackLogo: assets.logos.circleNeg,
     accentColor: '#F6BE45',
   });
 
-  drawFittedText(ctx, data.bestCard?.name || 'Mejor carta 2026', 82 + panelW / 2, panelY + 638, {
+  drawFittedText(ctx, data.bestCard?.name || 'Mejor carta 2026', 78 + panelW / 2, panelY + 654, {
     fontFamily: FONT_DISPLAY,
     weight: 400,
-    maxSize: 32,
-    minSize: 20,
+    maxSize: 38,
+    minSize: 24,
     maxWidth: panelW - 36,
     color: '#FAFAFF',
     uppercase: true,
   });
 
-  drawFittedText(ctx, formatCardSubtitle(data.bestCard) || data.howGotLabel, 82 + panelW / 2, panelY + 678, {
+  drawFittedText(ctx, formatCardSubtitle(data.bestCard) || data.howGotLabel, 78 + panelW / 2, panelY + 700, {
     fontFamily: FONT_BODY,
-    weight: 600,
-    maxSize: 23,
-    minSize: 16,
+    weight: 700,
+    maxSize: 28,
+    minSize: 20,
     maxWidth: panelW - 36,
     color: '#F6BE45',
   });
 
-  // --- Derecha: META 2027 ---
-  fillRoundedRect(ctx, 558, panelY, panelW, panelH, 26, 'rgba(30, 14, 42, 0.84)');
-  strokeRoundedRect(ctx, 558, panelY, panelW, panelH, 26, 'rgba(255, 29, 185, 0.65)', 2.2);
+  // --- Derecha: EN 2027 VOY POR ---
+  fillRoundedRect(ctx, 556, panelY, panelW, panelH, 26, 'rgba(30, 14, 42, 0.86)');
+  strokeRoundedRect(ctx, 556, panelY, panelW, panelH, 26, 'rgba(255, 29, 185, 0.72)', 2.4);
 
-  fillRoundedRect(ctx, 588, panelY + 20, 198, 42, 999, '#FF1DB9');
-  drawFittedText(ctx, 'META 2027', 588 + 99, panelY + 49, {
+  fillRoundedRect(ctx, 586, panelY + 20, 276, 48, 999, '#FF1DB9');
+  drawFittedText(ctx, 'EN 2027 VOY POR', 586 + 138, panelY + 54, {
     fontFamily: FONT_BODY,
     weight: 800,
-    maxSize: 23,
+    maxSize: 28,
     color: '#FAFAFF',
   });
 
-  drawPokemonCard(ctx, assets.wishCardImg, data.wishCard, 594, panelY + 78, 368, 514, {
+  drawPokemonCard(ctx, assets.wishCardImg, data.wishCard, 595, panelY + 86, 368, 514, {
     radius: 20,
-    borderGradient: 'rgba(255, 29, 185, 0.8)',
+    borderGradient: 'rgba(255, 29, 185, 0.85)',
     shadowColor: 'rgba(0, 0, 0, 0.65)',
     fallbackLogo: assets.logos.circleNeg,
     accentColor: '#FF51FF',
   });
 
-  drawFittedText(ctx, data.wishCard?.name || 'Objetivo 2027', 558 + panelW / 2, panelY + 638, {
+  drawFittedText(ctx, data.wishCard?.name || 'Objetivo 2027', 556 + panelW / 2, panelY + 654, {
     fontFamily: FONT_DISPLAY,
     weight: 400,
-    maxSize: 32,
-    minSize: 20,
+    maxSize: 38,
+    minSize: 24,
     maxWidth: panelW - 36,
     color: '#FAFAFF',
     uppercase: true,
   });
 
-  drawFittedText(ctx, formatCardSubtitle(data.wishCard) || 'Próximo objetivo', 558 + panelW / 2, panelY + 678, {
+  drawFittedText(ctx, formatCardSubtitle(data.wishCard) || 'Próximo objetivo', 556 + panelW / 2, panelY + 700, {
     fontFamily: FONT_BODY,
-    weight: 600,
-    maxSize: 23,
-    minSize: 16,
+    weight: 700,
+    maxSize: 28,
+    minSize: 20,
     maxWidth: panelW - 36,
     color: '#FF9EE5',
   });
 
-  // Pasaporte del coleccionista (2×2 bloques)
-  const gridY = 1138;
-  const cellW = 446;
-  const cellH = 148;
+  // Grilla 2×2 amplia con solo 2 líneas grandes por bloque
+  const gridY = 1094;
+  const cellW = 450;
+  const cellH = 160;
   const cellGap = 24;
 
   const passport = [
-    { x: 82, y: gridY, label: 'SOBRES ABIERTOS EN 2026', val: data.packsLabel, sub: data.packsSub, accent: '#F6BE45' },
-    { x: 82 + cellW + cellGap, y: gridY, label: 'EN LA COMUNIDAD DESDE', val: data.joinMonthLabel, sub: data.tenureDetail, accent: '#FF6BD6' },
-    { x: 82, y: gridY + cellH + 20, label: 'PERFIL DE ENTRENADOR', val: data.profileLabel, sub: data.howGotLabel, accent: '#FF6BD6' },
-    { x: 82 + cellW + cellGap, y: gridY + cellH + 20, label: 'EXPANSIÓN FAVORITA', val: data.favSet, sub: 'Temporada 2026', accent: '#F6BE45' },
+    { x: 78, y: gridY, label: 'ESTE AÑO ABRÍ...', val: data.packsLabel, accent: '#F6BE45' },
+    { x: 78 + cellW + cellGap, y: gridY, label: 'ME SUMÉ EN...', val: data.joinMonthLabel, accent: '#FF6BD6' },
+    { x: 78, y: gridY + cellH + 22, label: 'MI SET FAVORITO', val: data.favSet, accent: '#FF6BD6' },
+    { x: 78 + cellW + cellGap, y: gridY + cellH + 22, label: 'MI ESTILO', val: data.profileLabel, accent: '#F6BE45' },
   ];
 
   passport.forEach((box) => {
-    fillRoundedRect(ctx, box.x, box.y, cellW, cellH, 20, 'rgba(26, 12, 38, 0.86)');
-    strokeRoundedRect(ctx, box.x, box.y, cellW, cellH, 20, 'rgba(246, 190, 69, 0.28)', 1.6);
+    fillRoundedRect(ctx, box.x, box.y, cellW, cellH, 22, 'rgba(26, 12, 38, 0.88)');
+    strokeRoundedRect(ctx, box.x, box.y, cellW, cellH, 22, 'rgba(246, 190, 69, 0.34)', 2);
 
-    drawFittedText(ctx, box.label, box.x + 26, box.y + 40, {
+    drawFittedText(ctx, box.label, box.x + 28, box.y + 54, {
       fontFamily: FONT_BODY,
-      weight: 700,
-      maxSize: 22,
-      minSize: 17,
-      maxWidth: cellW - 52,
+      weight: 800,
+      maxSize: 28,
+      minSize: 23,
+      maxWidth: cellW - 56,
       color: box.accent,
       align: 'left',
     });
 
-    drawFittedText(ctx, box.val, box.x + 26, box.y + 92, {
+    drawFittedText(ctx, box.val, box.x + 28, box.y + 122, {
       fontFamily: FONT_DISPLAY,
       weight: 400,
-      maxSize: 36,
-      minSize: 22,
-      maxWidth: cellW - 52,
+      maxSize: 44,
+      minSize: 26,
+      maxWidth: cellW - 56,
       color: '#FAFAFF',
       align: 'left',
       uppercase: true,
     });
-
-    drawFittedText(ctx, box.sub, box.x + 26, box.y + 130, {
-      fontFamily: FONT_BODY,
-      weight: 600,
-      maxSize: 22,
-      maxWidth: cellW - 52,
-      color: '#D7CBE6',
-      align: 'left',
-    });
   });
 
-  // Bloque ancho de momento inolvidable
-  const momY = 1482;
-  fillRoundedRect(ctx, 82, momY, 916, 122, 22, 'rgba(246, 190, 69, 0.12)');
-  strokeRoundedRect(ctx, 82, momY, 916, 122, 22, 'rgba(246, 190, 69, 0.45)', 1.8);
+  // Momento favorito
+  const momY = 1468;
+  fillRoundedRect(ctx, 78, momY, 924, 150, 24, 'rgba(246, 190, 69, 0.14)');
+  strokeRoundedRect(ctx, 78, momY, 924, 150, 24, 'rgba(246, 190, 69, 0.55)', 2);
 
-  drawFittedText(ctx, 'MOMENTO FAVORITO EN LA COMUNIDAD', CANVAS_W / 2, momY + 44, {
+  drawFittedText(ctx, 'LO MEJOR DEL AÑO FUE...', CANVAS_W / 2, momY + 52, {
     fontFamily: FONT_BODY,
-    weight: 700,
-    maxSize: 22,
+    weight: 800,
+    maxSize: 28,
     color: '#F6BE45',
   });
 
-  drawFittedText(ctx, data.momentLabel, CANVAS_W / 2, momY + 94, {
+  drawFittedText(ctx, data.momentLabel, CANVAS_W / 2, momY + 114, {
     fontFamily: FONT_BODY,
     weight: 700,
-    maxSize: 32,
-    minSize: 22,
-    maxWidth: 860,
+    maxSize: 38,
+    minSize: 26,
+    maxWidth: 868,
     color: '#FAFAFF',
   });
 
   // Pie de marca con logo oficial mono-blanco SIN SOMBRA
-  drawCleanLogo(ctx, assets.logos.monoWhite, CANVAS_W / 2, 1656, 72);
-  drawFittedText(ctx, 'WWW.UCIRONTCG.AR  ·  COMUNIDAD POKÉMON TCG', CANVAS_W / 2, 1796, {
+  drawCleanLogo(ctx, assets.logos.monoWhite, CANVAS_W / 2, 1664, 74);
+  drawFittedText(ctx, 'UCIRÓN TCG  ·  WWW.UCIRONTCG.AR', CANVAS_W / 2, 1810, {
     fontFamily: FONT_BODY,
-    weight: 700,
-    maxSize: 25,
-    color: '#E7D5EF',
+    weight: 800,
+    maxSize: 30,
+    color: '#F1DDF7',
   });
 }
 
 // ==========================================================================
-// DISEÑO 3: MODO ANÁLISIS (Plantilla Oficial Análisis #0047FF -> #3DFF5C)
+// DISEÑO 3: FICHA PRO (Paleta #0047FF -> #3DFF5C, #FDE047)
 // ==========================================================================
 function renderAnalisis(ctx, data, assets) {
   const bgGrad = ctx.createLinearGradient(0, 0, CANVAS_W, CANVAS_H);
@@ -863,41 +788,39 @@ function renderAnalisis(ctx, data, assets) {
   drawBlurredCardBackdrop(ctx, assets.bestCardImg, 0.14);
 
   const veil = ctx.createLinearGradient(0, 0, 0, CANVAS_H);
-  veil.addColorStop(0, 'rgba(9, 17, 36, 0.8)');
-  veil.addColorStop(0.5, 'rgba(11, 15, 26, 0.72)');
+  veil.addColorStop(0, 'rgba(9, 17, 36, 0.82)');
+  veil.addColorStop(0.5, 'rgba(11, 15, 26, 0.74)');
   veil.addColorStop(1, 'rgba(7, 20, 18, 0.92)');
   ctx.fillStyle = veil;
   ctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
 
-  // Auras #0047FF y #3DFF5C
   drawBokehOrbs(ctx, [
     [160, 240, 440, '#0047FF', 0.36],
     [920, 1460, 480, '#3DFF5C', 0.24],
     [880, 320, 320, '#0047FF', 0.2],
-    [200, 1260, 360, '#0047FF', 0.2],
   ]);
 
-  // Barra superior firma Plantilla Análisis (-135deg #0047FF -> #3DFF5C)
-  const topBarGrad = ctx.createLinearGradient(76, 84, 1004, 84);
+  // Barra superior firma (#0047FF -> #3DFF5C)
+  const topBarGrad = ctx.createLinearGradient(74, 78, 1006, 78);
   topBarGrad.addColorStop(0, '#0047FF');
   topBarGrad.addColorStop(1, '#3DFF5C');
-  fillRoundedRect(ctx, 76, 82, 928, 12, 4, topBarGrad);
+  fillRoundedRect(ctx, 74, 74, 932, 12, 4, topBarGrad);
 
-  // Encabezado técnico pro
-  drawFittedText(ctx, 'RESUMEN ANUAL TCG  ·  2026', 76, 144, {
+  // Encabezado grande y limpio
+  drawFittedText(ctx, 'MI RESUMEN 2026', 74, 142, {
     fontFamily: FONT_BODY,
-    weight: 700,
-    maxSize: 25,
+    weight: 800,
+    maxSize: 30,
     maxWidth: 660,
     color: '#3DFF5C',
     align: 'left',
   });
 
-  drawFittedText(ctx, data.trainerName, 76, 224, {
+  drawFittedText(ctx, data.trainerName, 74, 224, {
     fontFamily: FONT_DISPLAY,
     weight: 400,
-    maxSize: 66,
-    minSize: 36,
+    maxSize: 72,
+    minSize: 40,
     maxWidth: 650,
     color: '#FAFAFF',
     align: 'left',
@@ -905,11 +828,11 @@ function renderAnalisis(ctx, data, assets) {
     shadow: true,
   });
 
-  drawFittedText(ctx, `RANGO: ${data.archetype.title}`, 76, 274, {
+  drawFittedText(ctx, data.archetype.title, 74, 276, {
     fontFamily: FONT_BODY,
-    weight: 700,
-    maxSize: 29,
-    minSize: 20,
+    weight: 800,
+    maxSize: 33,
+    minSize: 24,
     maxWidth: 650,
     color: '#FDE047',
     align: 'left',
@@ -918,35 +841,35 @@ function renderAnalisis(ctx, data, assets) {
 
   // Logo oficial mono-blanco en esquina superior derecha SIN SOMBRA
   if (assets.logos.monoWhite) {
-    const logoH = 82;
+    const logoH = 84;
     const logoW = logoH * (assets.logos.monoWhite.width / assets.logos.monoWhite.height);
     ctx.save();
-    ctx.drawImage(assets.logos.monoWhite, 1004 - logoW, 134, logoW, logoH);
+    ctx.drawImage(assets.logos.monoWhite, 1006 - logoW, 128, logoW, logoH);
     ctx.restore();
   }
 
-  // División Pro: Izquierda (Carta MVP 2026) + Derecha (4 métricas rectangulares nítidas)
-  const splitY = 318;
-  const leftW = 474;
-  const splitH = 720;
+  // División Pro: Izquierda (Carta Hit 2026) + Derecha (4 bloques grandes de 2 líneas)
+  const splitY = 312;
+  const leftW = 478;
+  const splitH = 724;
 
-  const boxGrad = ctx.createLinearGradient(76, splitY, 1004, splitY + splitH);
+  const boxGrad = ctx.createLinearGradient(74, splitY, 1006, splitY + splitH);
   boxGrad.addColorStop(0, '#0047FF');
   boxGrad.addColorStop(1, '#3DFF5C');
 
-  fillRoundedRect(ctx, 76, splitY, leftW, splitH, 18, 'rgba(10, 16, 30, 0.88)');
-  strokeRoundedRect(ctx, 76, splitY, leftW, splitH, 18, boxGrad, 2.2);
+  fillRoundedRect(ctx, 74, splitY, leftW, splitH, 20, 'rgba(10, 16, 30, 0.9)');
+  strokeRoundedRect(ctx, 74, splitY, leftW, splitH, 20, boxGrad, 2.4);
 
-  fillRoundedRect(ctx, 102, splitY + 20, 212, 40, 8, 'rgba(61, 255, 92, 0.16)');
-  strokeRoundedRect(ctx, 102, splitY + 20, 212, 40, 8, '#3DFF5C', 1.5);
-  drawFittedText(ctx, 'MVP DEL 2026', 208, splitY + 48, {
+  fillRoundedRect(ctx, 102, splitY + 18, 250, 44, 10, 'rgba(61, 255, 92, 0.18)');
+  strokeRoundedRect(ctx, 102, splitY + 18, 250, 44, 10, '#3DFF5C', 1.6);
+  drawFittedText(ctx, 'MI HIT DEL 2026', 227, splitY + 50, {
     fontFamily: FONT_BODY,
     weight: 800,
-    maxSize: 23,
+    maxSize: 27,
     color: '#3DFF5C',
   });
 
-  drawPokemonCard(ctx, assets.bestCardImg, data.bestCard, 117, splitY + 76, 392, 548, {
+  drawPokemonCard(ctx, assets.bestCardImg, data.bestCard, 117, splitY + 80, 392, 540, {
     radius: 18,
     borderGradient: topBarGrad,
     shadowColor: 'rgba(0, 0, 0, 0.65)',
@@ -954,36 +877,36 @@ function renderAnalisis(ctx, data, assets) {
     accentColor: '#3DFF5C',
   });
 
-  drawFittedText(ctx, data.bestCard?.name || 'Carta MVP', 76 + leftW / 2, splitY + 664, {
+  drawFittedText(ctx, data.bestCard?.name || 'Carta MVP', 74 + leftW / 2, splitY + 668, {
     fontFamily: FONT_DISPLAY,
     weight: 400,
-    maxSize: 32,
-    minSize: 20,
+    maxSize: 38,
+    minSize: 24,
     maxWidth: leftW - 36,
     color: '#FAFAFF',
     uppercase: true,
   });
 
-  drawFittedText(ctx, formatCardSubtitle(data.bestCard) || data.howGotLabel, 76 + leftW / 2, splitY + 700, {
+  drawFittedText(ctx, formatCardSubtitle(data.bestCard) || data.howGotLabel, 74 + leftW / 2, splitY + 706, {
     fontFamily: FONT_BODY,
-    weight: 600,
-    maxSize: 22,
-    minSize: 16,
+    weight: 700,
+    maxSize: 27,
+    minSize: 20,
     maxWidth: leftW - 36,
-    color: '#B1C8E6',
+    color: '#C2D8F2',
   });
 
-  // Columna derecha: 4 cajas rectangulares de estadísticas estilo Análisis
-  const rightX = 576;
+  // Columna derecha: 4 cajas limpias con SOLO 2 líneas grandes (nada de texto micro)
+  const rightX = 578;
   const rightW = 428;
   const metricGap = 18;
   const metricH = (splitH - metricGap * 3) / 4;
 
   const metrics = [
-    { label: 'SOBRES ABIERTOS', value: data.packsLabel, sub: data.packsSub, color: '#3DFF5C' },
-    { label: 'MIEMBRO COMUNIDAD', value: data.joinMonthLabel, sub: data.tenureDetail, color: '#FDE047' },
-    { label: 'PERFIL TCG', value: data.profileLabel, sub: `MVP: ${data.howGotLabel}`, color: '#FAFAFF' },
-    { label: 'EXPANSIÓN TOP', value: data.favSet, sub: 'Preferida de 2026', color: '#FAFAFF' },
+    { label: 'ESTE AÑO ABRÍ...', value: data.packsLabel, color: '#3DFF5C' },
+    { label: 'ME SUMÉ EN...', value: data.joinMonthLabel, color: '#FDE047' },
+    { label: 'MI SET FAVORITO', value: data.favSet, color: '#FAFAFF' },
+    { label: 'MI ESTILO', value: data.profileLabel, color: '#FAFAFF' },
   ];
 
   metrics.forEach((m, idx) => {
@@ -992,48 +915,38 @@ function renderAnalisis(ctx, data, assets) {
     mGrad.addColorStop(0, '#0047FF');
     mGrad.addColorStop(1, '#3DFF5C');
 
-    fillRoundedRect(ctx, rightX, my, rightW, metricH, 16, 'rgba(10, 16, 30, 0.88)');
-    strokeRoundedRect(ctx, rightX, my, rightW, metricH, 16, mGrad, 2);
+    fillRoundedRect(ctx, rightX, my, rightW, metricH, 18, 'rgba(10, 16, 30, 0.9)');
+    strokeRoundedRect(ctx, rightX, my, rightW, metricH, 18, mGrad, 2.2);
 
-    drawFittedText(ctx, m.label, rightX + 24, my + 40, {
+    drawFittedText(ctx, m.label, rightX + 26, my + 56, {
       fontFamily: FONT_BODY,
-      weight: 700,
-      maxSize: 22,
-      minSize: 17,
-      maxWidth: rightW - 48,
-      color: '#A5C1E4',
+      weight: 800,
+      maxSize: 27,
+      minSize: 22,
+      maxWidth: rightW - 52,
+      color: '#B2CBEB',
       align: 'left',
     });
 
-    drawFittedText(ctx, m.value, rightX + 24, my + 98, {
+    drawFittedText(ctx, m.value, rightX + 26, my + 124, {
       fontFamily: FONT_DISPLAY,
       weight: 400,
-      maxSize: 38,
-      minSize: 22,
-      maxWidth: rightW - 48,
+      maxSize: 44,
+      minSize: 25,
+      maxWidth: rightW - 52,
       color: m.color,
       align: 'left',
       uppercase: true,
     });
-
-    drawFittedText(ctx, m.sub, rightX + 24, my + 138, {
-      fontFamily: FONT_BODY,
-      weight: 600,
-      maxSize: 23,
-      minSize: 16,
-      maxWidth: rightW - 48,
-      color: '#D2E0F5',
-      align: 'left',
-    });
   });
 
-  // Panel horizontal Radar Objetivo 2027
-  const targetY = 1072;
-  const targetH = 352;
-  fillRoundedRect(ctx, 76, targetY, 928, targetH, 18, 'rgba(10, 16, 30, 0.9)');
-  strokeRoundedRect(ctx, 76, targetY, 928, targetH, 18, topBarGrad, 2.2);
+  // Panel horizontal Objetivo 2027
+  const targetY = 1068;
+  const targetH = 342;
+  fillRoundedRect(ctx, 74, targetY, 932, targetH, 20, 'rgba(10, 16, 30, 0.92)');
+  strokeRoundedRect(ctx, 74, targetY, 932, targetH, 20, topBarGrad, 2.4);
 
-  drawPokemonCard(ctx, assets.wishCardImg, data.wishCard, 108, targetY + 30, 208, 292, {
+  drawPokemonCard(ctx, assets.wishCardImg, data.wishCard, 106, targetY + 28, 204, 286, {
     radius: 15,
     borderGradient: '#3DFF5C',
     shadowColor: 'rgba(0, 0, 0, 0.58)',
@@ -1041,98 +954,88 @@ function renderAnalisis(ctx, data, assets) {
     accentColor: '#3DFF5C',
   });
 
-  fillRoundedRect(ctx, 350, targetY + 34, 292, 42, 8, 'rgba(0, 71, 255, 0.28)');
-  strokeRoundedRect(ctx, 350, targetY + 34, 292, 42, 8, '#3DFF5C', 1.5);
-  drawFittedText(ctx, 'OBJETIVO EN LA MIRA · 2027', 350 + 146, targetY + 63, {
+  fillRoundedRect(ctx, 346, targetY + 32, 300, 48, 10, 'rgba(0, 71, 255, 0.3)');
+  strokeRoundedRect(ctx, 346, targetY + 32, 300, 48, 10, '#3DFF5C', 1.6);
+  drawFittedText(ctx, 'EN 2027 VOY POR...', 346 + 150, targetY + 66, {
     fontFamily: FONT_BODY,
     weight: 800,
-    maxSize: 21,
+    maxSize: 27,
     color: '#3DFF5C',
   });
 
-  drawFittedText(ctx, data.wishCard?.name || 'Objetivo 2027', 350, targetY + 136, {
+  drawFittedText(ctx, data.wishCard?.name || 'Objetivo 2027', 346, targetY + 148, {
     fontFamily: FONT_DISPLAY,
     weight: 400,
-    maxSize: 44,
-    minSize: 26,
-    maxWidth: 620,
+    maxSize: 52,
+    minSize: 30,
+    maxWidth: 626,
     color: '#FAFAFF',
     align: 'left',
     uppercase: true,
   });
 
-  drawFittedText(ctx, formatCardSubtitle(data.wishCard) || 'Próxima búsqueda de temporada', 350, targetY + 180, {
+  drawFittedText(ctx, formatCardSubtitle(data.wishCard) || 'Próxima búsqueda', 346, targetY + 200, {
     fontFamily: FONT_BODY,
-    weight: 600,
-    maxSize: 26,
-    minSize: 18,
-    maxWidth: 620,
-    color: '#B1C8E6',
+    weight: 700,
+    maxSize: 31,
+    minSize: 22,
+    maxWidth: 626,
+    color: '#C2D8F2',
     align: 'left',
   });
 
-  // Barra de progreso hacia la meta 2027
-  drawFittedText(ctx, 'SUERTE CARGADA PARA 2027', 350, targetY + 236, {
+  // Barra de hype 2027 con texto bien legible
+  drawFittedText(ctx, 'SUERTE CARGADA PARA EL 2027', 346, targetY + 262, {
     fontFamily: FONT_BODY,
-    weight: 700,
-    maxSize: 22,
-    maxWidth: 420,
+    weight: 800,
+    maxSize: 27,
+    maxWidth: 500,
     color: '#FDE047',
     align: 'left',
   });
-  drawFittedText(ctx, '100% HYPE', 964, targetY + 236, {
+  drawFittedText(ctx, '100%', 968, targetY + 262, {
     fontFamily: FONT_BODY,
     weight: 800,
-    maxSize: 22,
+    maxSize: 29,
     color: '#3DFF5C',
     align: 'right',
   });
 
-  fillRoundedRect(ctx, 350, targetY + 252, 614, 22, 999, 'rgba(255, 255, 255, 0.09)');
-  fillRoundedRect(ctx, 350, targetY + 252, 540, 22, 999, topBarGrad);
-
-  drawFittedText(ctx, data.archetype.tagline, 350, targetY + 314, {
-    fontFamily: FONT_BODY,
-    weight: 600,
-    maxSize: 24,
-    minSize: 17,
-    maxWidth: 620,
-    color: '#D2E0F5',
-    align: 'left',
-  });
+  fillRoundedRect(ctx, 346, targetY + 280, 622, 24, 999, 'rgba(255, 255, 255, 0.1)');
+  fillRoundedRect(ctx, 346, targetY + 280, 560, 24, 999, topBarGrad);
 
   // Caja de momento destacado
-  const footBoxY = 1458;
-  fillRoundedRect(ctx, 76, footBoxY, 928, 152, 18, 'rgba(10, 16, 30, 0.88)');
-  strokeRoundedRect(ctx, 76, footBoxY, 928, 152, 18, 'rgba(61, 255, 92, 0.35)', 1.8);
+  const footBoxY = 1444;
+  fillRoundedRect(ctx, 74, footBoxY, 932, 162, 20, 'rgba(10, 16, 30, 0.9)');
+  strokeRoundedRect(ctx, 74, footBoxY, 932, 162, 20, 'rgba(61, 255, 92, 0.42)', 2);
 
-  drawFittedText(ctx, 'MEJOR MOMENTO DEL 2026', 110, footBoxY + 48, {
+  drawFittedText(ctx, 'LO MEJOR DEL AÑO FUE...', 110, footBoxY + 54, {
     fontFamily: FONT_BODY,
-    weight: 700,
-    maxSize: 23,
+    weight: 800,
+    maxSize: 28,
     color: '#3DFF5C',
     align: 'left',
   });
 
-  drawFittedText(ctx, data.momentLabel, 110, footBoxY + 106, {
+  drawFittedText(ctx, data.momentLabel, 110, footBoxY + 120, {
     fontFamily: FONT_DISPLAY,
     weight: 400,
-    maxSize: 34,
-    minSize: 22,
+    maxSize: 38,
+    minSize: 25,
     maxWidth: 860,
     color: '#FAFAFF',
     align: 'left',
     uppercase: true,
   });
 
-  // Pie de marca con barra firma Análisis
-  fillRoundedRect(ctx, 76, 1648, 928, 10, 4, topBarGrad);
-  drawCleanLogo(ctx, assets.logos.monoWhite, CANVAS_W / 2, 1684, 70);
-  drawFittedText(ctx, 'COMUNIDAD WHATSAPP UCIRÓN TCG  ·  WWW.UCIRONTCG.AR', CANVAS_W / 2, 1814, {
+  // Pie de marca con barra firma + logo oficial mono-blanco SIN SOMBRA
+  fillRoundedRect(ctx, 74, 1644, 932, 10, 4, topBarGrad);
+  drawCleanLogo(ctx, assets.logos.monoWhite, CANVAS_W / 2, 1678, 72);
+  drawFittedText(ctx, 'UCIRÓN TCG  ·  WWW.UCIRONTCG.AR', CANVAS_W / 2, 1816, {
     fontFamily: FONT_BODY,
-    weight: 700,
-    maxSize: 25,
-    color: '#B1C8E6',
+    weight: 800,
+    maxSize: 30,
+    color: '#C2D8F2',
   });
 }
 
@@ -1140,16 +1043,15 @@ function renderAnalisis(ctx, data, assets) {
 // API principal: genera las 3 imágenes 1080×1920 como PNG Blobs + DataURLs
 // ==========================================================================
 export async function renderAllWrappedDesigns(data) {
-  // Asegurar que las fuentes Google Fonts estén cargadas antes de dibujar en Canvas
   if (document.fonts && document.fonts.ready) {
     try {
       await Promise.all([
         document.fonts.load('400 48px "Marcellus"'),
-        document.fonts.load('700 28px "Dosis"'),
+        document.fonts.load('700 32px "Dosis"'),
         document.fonts.ready,
       ]);
     } catch {
-      // Continuar incluso si el navegador no soporta font.load parcial
+      // Continuar si el navegador no soporta font.load parcial
     }
   }
 

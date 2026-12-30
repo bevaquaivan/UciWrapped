@@ -50,6 +50,7 @@ const PROFILE_OPTIONS = [
 ];
 
 // Expansiones oficiales de Pokémon TCG lanzadas durante 2026
+const HATER_OPTION = 'No me gustó ninguna, soy re hater';
 const FAV_SET_OPTIONS = [
   'Ascended Heroes',
   'Perfect Order',
@@ -57,8 +58,7 @@ const FAV_SET_OPTIONS = [
   'Pitch Black',
   '30th Celebration',
   'Delta Reign',
-  'Sobres Japoneses',
-  'Otra',
+  HATER_OPTION,
 ];
 
 const MOMENT_OPTIONS = [
@@ -107,7 +107,6 @@ const DEMO_STATE = {
   },
   profile: 'coleccionista',
   favSet: 'Delta Reign',
-  customSet: '',
   moment: 'juntada',
 };
 
@@ -123,7 +122,6 @@ const defaultState = () => ({
   wishCard: null,
   profile: '',
   favSet: '',
-  customSet: '',
   moment: '',
 });
 
@@ -147,7 +145,6 @@ const nextStepBtn = document.getElementById('nextStepBtn');
 const nextStepLabel = document.getElementById('nextStepLabel');
 
 const trainerNameInput = document.getElementById('trainerNameInput');
-const customSetInput = document.getElementById('customSetInput');
 
 const renderLoading = document.getElementById('renderLoading');
 const postersGrid = document.getElementById('postersGrid');
@@ -255,7 +252,7 @@ function buildWrappedPayload(s) {
     monthObj.id === 'enero' ? 'DESDE EL INICIO' : `DESDE ${monthObj.short.toUpperCase()}`;
 
   const favSetFinal =
-    s.favSet === 'Otra' ? (s.customSet.trim() || 'Mix de expansiones') : s.favSet || 'Pokémon TCG';
+    s.favSet === HATER_OPTION ? 'Ninguna (re hater)' : s.favSet || 'Pokémon TCG';
 
   return {
     trainerName: s.trainerName.trim() || 'Entrenador',
@@ -372,14 +369,6 @@ function validateCurrentStep() {
         showError('Elegí tu expansión favorita de 2026.');
         return false;
       }
-      if (state.favSet === 'Otra') {
-        state.customSet = customSetInput.value.trim();
-        if (!state.customSet) {
-          showError('Escribí el nombre de tu expansión favorita.');
-          customSetInput.focus();
-          return false;
-        }
-      }
       return true;
     case 7:
       if (!state.moment) {
@@ -490,21 +479,12 @@ function renderStaticChoices() {
     btn.textContent = setName;
     btn.addEventListener('click', () => {
       state.favSet = setName;
-      customSetInput.hidden = setName !== 'Otra';
-      if (setName === 'Otra') {
-        customSetInput.focus();
-      }
       saveDraft();
       renderStaticChoices();
       hideError();
     });
     favSetGrid.appendChild(btn);
   });
-
-  customSetInput.hidden = state.favSet !== 'Otra';
-  if (customSetInput.value !== state.customSet) {
-    customSetInput.value = state.customSet || '';
-  }
 
   // Paso 7: Mejor momento
   const momentGrid = document.getElementById('momentGrid');
@@ -868,12 +848,6 @@ function init() {
     }
   });
 
-  customSetInput.addEventListener('input', () => {
-    state.customSet = customSetInput.value;
-    saveDraft();
-    hideError();
-  });
-
   renderStaticChoices();
 
   const bestPicker = initCardPicker(document.getElementById('bestCardPicker'));
@@ -992,7 +966,6 @@ function init() {
     state = defaultState();
     localStorage.removeItem(STORAGE_KEY);
     trainerNameInput.value = '';
-    customSetInput.value = '';
     renderStaticChoices();
     bestPicker.refresh();
     wishPicker.refresh();
