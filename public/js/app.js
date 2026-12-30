@@ -13,26 +13,26 @@ const TOTAL_STEPS = 7;
 // Catálogos de respuestas (español rioplatense natural · Temporada 2026)
 // --------------------------------------------------------------------------
 const JOIN_MONTHS = [
-  { id: 'enero', label: 'Enero 2026', short: 'Ene 2026', months: 12, sub: '¡Desde el inicio!' },
-  { id: 'febrero', label: 'Febrero 2026', short: 'Feb 2026', months: 11 },
-  { id: 'marzo', label: 'Marzo 2026', short: 'Mar 2026', months: 10 },
-  { id: 'abril', label: 'Abril 2026', short: 'Abr 2026', months: 9 },
-  { id: 'mayo', label: 'Mayo 2026', short: 'May 2026', months: 8 },
-  { id: 'junio', label: 'Junio 2026', short: 'Jun 2026', months: 7 },
-  { id: 'julio', label: 'Julio 2026', short: 'Jul 2026', months: 6 },
-  { id: 'agosto', label: 'Agosto 2026', short: 'Ago 2026', months: 5 },
-  { id: 'septiembre', label: 'Septiembre 2026', short: 'Sep 2026', months: 4 },
-  { id: 'octubre', label: 'Octubre 2026', short: 'Oct 2026', months: 3 },
-  { id: 'noviembre', label: 'Noviembre 2026', short: 'Nov 2026', months: 2 },
-  { id: 'diciembre', label: 'Diciembre 2026', short: 'Dic 2026', months: 1 },
+  { id: 'enero', label: 'Enero', full: 'Enero 2026', short: 'Ene 2026', months: 12, sub: 'Desde el inicio' },
+  { id: 'febrero', label: 'Febrero', full: 'Febrero 2026', short: 'Feb 2026', months: 11 },
+  { id: 'marzo', label: 'Marzo', full: 'Marzo 2026', short: 'Mar 2026', months: 10 },
+  { id: 'abril', label: 'Abril', full: 'Abril 2026', short: 'Abr 2026', months: 9 },
+  { id: 'mayo', label: 'Mayo', full: 'Mayo 2026', short: 'May 2026', months: 8 },
+  { id: 'junio', label: 'Junio', full: 'Junio 2026', short: 'Jun 2026', months: 7 },
+  { id: 'julio', label: 'Julio', full: 'Julio 2026', short: 'Jul 2026', months: 6 },
+  { id: 'agosto', label: 'Agosto', full: 'Agosto 2026', short: 'Ago 2026', months: 5 },
+  { id: 'septiembre', label: 'Septiembre', full: 'Septiembre 2026', short: 'Sep 2026', months: 4 },
+  { id: 'octubre', label: 'Octubre', full: 'Octubre 2026', short: 'Oct 2026', months: 3 },
+  { id: 'noviembre', label: 'Noviembre', full: 'Noviembre 2026', short: 'Nov 2026', months: 2 },
+  { id: 'diciembre', label: 'Diciembre', full: 'Diciembre 2026', short: 'Dic 2026', months: 1 },
 ];
 
 const PACK_OPTIONS = [
-  { id: '0', label: '0 sobres', sub: 'Team Singles puro: directo a la carta que quiero', badge: 'SNIPER' },
-  { id: '5+', label: 'Más de 5 sobres', sub: 'Aperturas tranqui, eligiendo bien cada sobre', badge: 'CASUAL' },
-  { id: '10+', label: 'Más de 10 sobres', sub: 'Buen ritmo de aperturas durante el año', badge: 'ACTIVO' },
-  { id: '20+', label: 'Más de 20 sobres', sub: 'Adrenalina pura abriendo sobres todo el año', badge: 'RIPPER' },
-  { id: '50+', label: 'Más de 50 sobres', sub: 'Imparable: cada set nuevo pasó por tus manos', badge: 'LEYENDA' },
+  { id: '0', label: '0 sobres', sub: 'Team Singles puro', shortSub: 'Team Singles' },
+  { id: '5+', label: 'Más de 5 sobres', sub: 'Aperturas tranqui durante el año', shortSub: 'Ritmo tranqui' },
+  { id: '10+', label: 'Más de 10 sobres', sub: 'Buen ritmo de aperturas', shortSub: 'Buen ritmo' },
+  { id: '20+', label: 'Más de 20 sobres', sub: 'Adrenalina pura abriendo sobres', shortSub: 'Modo Ripper' },
+  { id: '50+', label: 'Más de 50 sobres', sub: 'Cada set nuevo pasó por tus manos', shortSub: 'Imparable' },
 ];
 
 const HOW_GOT_OPTIONS = [
@@ -43,13 +43,13 @@ const HOW_GOT_OPTIONS = [
 ];
 
 const PROFILE_OPTIONS = [
-  { id: 'coleccionista', label: 'Coleccionista', sub: 'Carpeta impecable, artes alternativos y sets' },
-  { id: 'jugador', label: 'Jugador / Torneo', sub: 'Mazos armados, estrategia y Pokéjuntadas' },
-  { id: 'cazador', label: 'Cazador de Hits', sub: 'La emoción de abrir sobres buscando la dorada' },
-  { id: 'trader', label: 'Inversor / Trade', sub: 'Canjes inteligentes, singles y valuaciones' },
+  { id: 'coleccionista', label: 'Coleccionista', sub: 'Carpetas, artes alternativos y sets' },
+  { id: 'jugador', label: 'Jugador / Torneo', sub: 'Mazos armados y Pokéjuntadas' },
+  { id: 'cazador', label: 'Cazador de Hits', sub: 'La emoción de abrir sobres' },
+  { id: 'trader', label: 'Inversor / Trade', sub: 'Canjes, singles y oportunidades' },
 ];
 
-// Expansiones oficiales de Pokémon TCG lanzadas durante 2026 (Serie Mega Evolution + 30th Celebration)
+// Expansiones oficiales de Pokémon TCG lanzadas durante 2026
 const FAV_SET_OPTIONS = [
   'Ascended Heroes',
   'Perfect Order',
@@ -62,11 +62,11 @@ const FAV_SET_OPTIONS = [
 ];
 
 const MOMENT_OPTIONS = [
-  { id: 'hit', label: 'Abrir un sobre y compartir el hit en el grupo', sub: 'Cuando cae la carta y explotan los mensajes' },
-  { id: 'trade', label: 'Cambiar cartas con la banda de la comunidad', sub: 'Ese intercambio que cierra un hueco de la carpeta' },
-  { id: 'juntada', label: 'Las Pokéjuntadas y torneos presenciales', sub: 'Mesas llenas, mazos y buena onda en persona' },
-  { id: 'whatsapp', label: 'Las charlas, avisos y sorteos de WhatsApp', sub: 'El día a día coleccionando juntos' },
-  { id: 'single', label: 'Sumar esa single clave que venía buscando', sub: 'El gusto de tacharla de la lista de deseos' },
+  { id: 'hit', label: 'Abrir un sobre y compartir el hit en el grupo' },
+  { id: 'trade', label: 'Cambiar cartas con la banda de la comunidad' },
+  { id: 'juntada', label: 'Las Pokéjuntadas y torneos presenciales' },
+  { id: 'whatsapp', label: 'Las charlas, avisos y sorteos de WhatsApp' },
+  { id: 'single', label: 'Sumar esa single clave que venía buscando' },
 ];
 
 // Ejemplo demo listo para probar en 1 clic
@@ -131,6 +131,7 @@ let state = loadDraft();
 let currentStep = 1;
 let generatedOutputs = null;
 let toastTimer = null;
+let autoAdvanceTimer = null;
 
 // Referencias DOM
 const screenWelcome = document.getElementById('screenWelcome');
@@ -138,7 +139,6 @@ const screenQuiz = document.getElementById('screenQuiz');
 const screenResults = document.getElementById('screenResults');
 
 const stepCounter = document.getElementById('stepCounter');
-const stepPercent = document.getElementById('stepPercent');
 const progressBar = document.getElementById('progressBar');
 const progressFill = document.getElementById('progressFill');
 const quizError = document.getElementById('quizError');
@@ -171,7 +171,6 @@ function loadDraft() {
 
 function saveDraft() {
   try {
-    // Evitar guardar Data URLs gigantes de fotos subidas en localStorage
     const clone = structuredClone(state);
     if (clone.bestCard?.customDataUrl && clone.bestCard.customDataUrl.length > 250000) {
       clone.bestCard.customDataUrl = '';
@@ -181,12 +180,12 @@ function saveDraft() {
     }
     localStorage.setItem(STORAGE_KEY, JSON.stringify(clone));
   } catch {
-    // Silenciar si storage está lleno o deshabilitado en navegador privado
+    // Silenciar si storage está deshabilitado
   }
 }
 
 // --------------------------------------------------------------------------
-// Cálculo del Arquetipo de Entrenador 2026
+// Cálculo del título de Entrenador 2026
 // --------------------------------------------------------------------------
 function computeArchetype(s) {
   if (s.packs === '0') {
@@ -260,12 +259,12 @@ function buildWrappedPayload(s) {
 
   return {
     trainerName: s.trainerName.trim() || 'Entrenador',
-    joinMonthLabel: monthObj.label,
+    joinMonthLabel: monthObj.full,
     joinMonthShort: monthObj.short,
     tenureDetail,
     tenureShort,
     packsLabel: packObj.label,
-    packsSub: packObj.badge === 'SNIPER' ? 'Team Singles' : `Nivel ${packObj.badge}`,
+    packsSub: packObj.shortSub,
     bestCard: s.bestCard,
     howGotLabel: howObj.label,
     wishCard: s.wishCard,
@@ -287,6 +286,7 @@ function showScreen(name) {
 }
 
 function goToStep(stepNum) {
+  clearTimeout(autoAdvanceTimer);
   currentStep = Math.max(1, Math.min(TOTAL_STEPS, stepNum));
   hideError();
 
@@ -297,17 +297,25 @@ function goToStep(stepNum) {
   });
 
   const pct = Math.round((currentStep / TOTAL_STEPS) * 100);
-  stepCounter.textContent = `Paso ${currentStep} de ${TOTAL_STEPS}`;
-  stepPercent.textContent = `${pct}%`;
+  stepCounter.textContent = `${currentStep} / ${TOTAL_STEPS}`;
   progressBar.setAttribute('aria-valuenow', String(pct));
   progressFill.style.width = `${pct}%`;
 
   prevStepBtn.querySelector('span').textContent = currentStep === 1 ? 'Inicio' : 'Volver';
-  nextStepLabel.textContent = currentStep === TOTAL_STEPS ? 'Generar mis 3 Wrapped' : 'Siguiente';
+  nextStepLabel.textContent = currentStep === TOTAL_STEPS ? 'Ver mi resumen' : 'Siguiente';
 
   if (currentStep === 1) {
     setTimeout(() => trainerNameInput.focus(), 60);
   }
+}
+
+function scheduleAutoAdvance(fromStep) {
+  clearTimeout(autoAdvanceTimer);
+  autoAdvanceTimer = setTimeout(() => {
+    if (currentStep === fromStep && currentStep < TOTAL_STEPS) {
+      goToStep(currentStep + 1);
+    }
+  }, 240);
 }
 
 function showError(msg) {
@@ -326,42 +334,42 @@ function validateCurrentStep() {
     case 1:
       state.trainerName = trainerNameInput.value.trim();
       if (!state.trainerName) {
-        showError('Escribí tu nombre o apodo para personalizar tu Wrapped.');
+        showError('Escribí tu nombre o apodo para continuar.');
         trainerNameInput.focus();
         return false;
       }
       return true;
     case 2:
       if (!state.joinMonth) {
-        showError('Elegí aproximadamente en qué mes te sumaste a la comunidad.');
+        showError('Elegí un mes para continuar.');
         return false;
       }
       return true;
     case 3:
       if (!state.packs) {
-        showError('Elegí una opción de cuántos sobres abriste este año.');
+        showError('Elegí cuántos sobres abriste este año.');
         return false;
       }
       return true;
     case 4:
       if (!state.bestCard) {
-        showError('Buscá y elegí tu mejor carta del 2026 (o cargala de forma manual).');
+        showError('Elegí tu mejor carta del año (o cargala manualmente).');
         return false;
       }
       return true;
     case 5:
       if (!state.wishCard) {
-        showError('Buscá y elegí la carta que esperás conseguir en 2027 (o cargala manual).');
+        showError('Elegí la carta que querés conseguir en 2027 (o cargala manualmente).');
         return false;
       }
       return true;
     case 6:
       if (!state.profile) {
-        showError('Elegí el perfil de entrenador que mejor te representa.');
+        showError('Elegí el perfil que mejor te representa.');
         return false;
       }
       if (!state.favSet) {
-        showError('Elegí tu expansión favorita del año.');
+        showError('Elegí tu expansión favorita de 2026.');
         return false;
       }
       if (state.favSet === 'Otra') {
@@ -375,7 +383,7 @@ function validateCurrentStep() {
       return true;
     case 7:
       if (!state.moment) {
-        showError('Elegí tu mejor momento en la comunidad para cerrar el resumen.');
+        showError('Elegí tu mejor momento del año.');
         return false;
       }
       return true;
@@ -388,13 +396,13 @@ function validateCurrentStep() {
 // Render de grids de opciones
 // --------------------------------------------------------------------------
 function renderStaticChoices() {
-  // Paso 2: Mes de ingreso
+  // Paso 2: Mes de ingreso (auto-avanza al tocar)
   const monthGrid = document.getElementById('joinMonthGrid');
   monthGrid.innerHTML = '';
   JOIN_MONTHS.forEach((m) => {
     const btn = document.createElement('button');
     btn.type = 'button';
-    btn.className = `choice-tile${m.wide ? ' choice-tile-wide' : ''}${state.joinMonth === m.id ? ' is-selected' : ''}`;
+    btn.className = `choice-tile${state.joinMonth === m.id ? ' is-selected' : ''}`;
     btn.setAttribute('role', 'radio');
     btn.setAttribute('aria-checked', String(state.joinMonth === m.id));
     btn.innerHTML = `
@@ -406,36 +414,35 @@ function renderStaticChoices() {
       saveDraft();
       renderStaticChoices();
       hideError();
+      scheduleAutoAdvance(2);
     });
     monthGrid.appendChild(btn);
   });
 
-  // Paso 3: Sobres abiertos
+  // Paso 3: Sobres abiertos (auto-avanza al tocar)
   const packsGrid = document.getElementById('packsGrid');
   packsGrid.innerHTML = '';
   PACK_OPTIONS.forEach((p) => {
     const btn = document.createElement('button');
     btn.type = 'button';
-    btn.className = `choice-tile choice-tile-row${state.packs === p.id ? ' is-selected' : ''}`;
+    btn.className = `choice-tile${state.packs === p.id ? ' is-selected' : ''}`;
     btn.setAttribute('role', 'radio');
     btn.setAttribute('aria-checked', String(state.packs === p.id));
     btn.innerHTML = `
-      <div>
-        <div class="choice-main">${p.label}</div>
-        <div class="choice-sub">${p.sub}</div>
-      </div>
-      <span class="choice-badge">${p.badge}</span>
+      <span class="choice-main">${p.label}</span>
+      <span class="choice-sub">${p.sub}</span>
     `;
     btn.addEventListener('click', () => {
       state.packs = p.id;
       saveDraft();
       renderStaticChoices();
       hideError();
+      scheduleAutoAdvance(3);
     });
     packsGrid.appendChild(btn);
   });
 
-  // Paso 4 sub-pregunta: Cómo consiguió la carta
+  // Paso 4: Cómo consiguió la carta
   const howGrid = document.getElementById('howGotGrid');
   howGrid.innerHTML = '';
   HOW_GOT_OPTIONS.forEach((h) => {
@@ -473,7 +480,7 @@ function renderStaticChoices() {
     profileGrid.appendChild(btn);
   });
 
-  // Paso 6: Expansión favorita
+  // Paso 6: Expansión favorita de 2026
   const favSetGrid = document.getElementById('favSetGrid');
   favSetGrid.innerHTML = '';
   FAV_SET_OPTIONS.forEach((setName) => {
@@ -508,10 +515,7 @@ function renderStaticChoices() {
     btn.className = `choice-tile${state.moment === m.id ? ' is-selected' : ''}`;
     btn.setAttribute('role', 'radio');
     btn.setAttribute('aria-checked', String(state.moment === m.id));
-    btn.innerHTML = `
-      <span class="choice-main">${m.label}</span>
-      <span class="choice-sub">${m.sub}</span>
-    `;
+    btn.innerHTML = `<span class="choice-main">${m.label}</span>`;
     btn.addEventListener('click', () => {
       state.moment = m.id;
       saveDraft();
@@ -523,10 +527,10 @@ function renderStaticChoices() {
 }
 
 // --------------------------------------------------------------------------
-// Buscador visual interactivo de cartas (TCGdex v2 + fallback manual/foto)
+// Buscador visual interactivo de cartas
 // --------------------------------------------------------------------------
 function initCardPicker(pickerEl) {
-  const key = pickerEl.dataset.pickerKey; // 'bestCard' o 'wishCard'
+  const key = pickerEl.dataset.pickerKey;
   const searchInput = pickerEl.querySelector('.search-input');
   const searchBtn = pickerEl.querySelector('[data-action="search"]');
   const langBtns = pickerEl.querySelectorAll('.lang-btn');
@@ -554,19 +558,19 @@ function initCardPicker(pickerEl) {
     }
 
     const previewSrc = card.customDataUrl || card.thumbFallbackUrl || card.thumbUrl || '';
-    const subParts = [card.setName, card.localId ? `#${card.localId}` : '', card.rarity].filter(Boolean);
+    const subParts = [card.setName, card.localId ? `#${card.localId}` : ''].filter(Boolean);
 
     selectedBanner.hidden = false;
     selectedBanner.innerHTML = `
       ${
         previewSrc
           ? `<img src="${escapeAttr(previewSrc)}" alt="${escapeAttr(card.name)}" class="selected-card-thumb" crossorigin="anonymous" />`
-          : `<div class="selected-card-thumb" style="display:grid;place-items:center;font-size:0.75rem;color:#e098ff;text-align:center;padding:4px;">Manual</div>`
+          : `<div class="selected-card-thumb" style="display:grid;place-items:center;font-size:0.75rem;color:#e098ff;text-align:center;padding:4px;">Carta</div>`
       }
       <div class="selected-card-info">
-        <span class="selected-card-tag">Carta elegida</span>
+        <span class="selected-card-tag">Elegida</span>
         <div class="selected-card-title">${escapeHtml(card.name)}</div>
-        <div class="selected-card-meta">${escapeHtml(subParts.join(' · ') || 'Lista para tu Wrapped')}</div>
+        <div class="selected-card-meta">${escapeHtml(subParts.join(' · '))}</div>
       </div>
       <button type="button" class="btn btn-ghost btn-sm" data-action="clear-card">Cambiar</button>
     `;
@@ -583,13 +587,15 @@ function initCardPicker(pickerEl) {
   async function runSearch(queryText) {
     const q = (queryText ?? searchInput.value).trim();
     if (q.length < 2) {
-      statusEl.textContent = 'Escribí al menos 2 letras (ej: Pikachu, Charizard 199, Umbreon ex).';
+      statusEl.hidden = false;
+      statusEl.textContent = 'Escribí al menos 2 letras para buscar.';
       resultsEl.innerHTML = '';
       return;
     }
 
     const reqId = ++searchSeq;
-    statusEl.textContent = `Buscando "${q}" en TCGdex (${activeLang.toUpperCase()})...`;
+    statusEl.hidden = false;
+    statusEl.textContent = `Buscando "${q}"...`;
     resultsEl.innerHTML = '';
 
     try {
@@ -597,11 +603,11 @@ function initCardPicker(pickerEl) {
       if (reqId !== searchSeq) return;
 
       if (!cards.length) {
-        statusEl.textContent = `No encontramos "${q}" en ${activeLang.toUpperCase()}. Probá cambiar EN/ES, escribir solo el nombre del Pokémon o usar la carga manual.`;
+        statusEl.textContent = `No encontramos "${q}". Probá cambiar EN/ES o cargala abajo.`;
         return;
       }
 
-      statusEl.textContent = `Mostrando ${cards.length} cartas oficiales. Tocá la tuya para seleccionarla:`;
+      statusEl.textContent = 'Tocá tu carta:';
 
       const frag = document.createDocumentFragment();
       cards.forEach((card) => {
@@ -635,7 +641,6 @@ function initCardPicker(pickerEl) {
           btn.classList.add('is-selected');
           renderSelectedBanner();
 
-          // Enriquecer con rareza y numeración oficial en segundo plano
           const detailed = await fetchCardDetails(card);
           if (state[key]?.id === detailed.id) {
             state[key] = detailed;
@@ -650,7 +655,7 @@ function initCardPicker(pickerEl) {
       resultsEl.appendChild(frag);
     } catch {
       if (reqId !== searchSeq) return;
-      statusEl.textContent = 'No pudimos conectar con la API de cartas en este momento. Reintentá o cargala manualmente abajo.';
+      statusEl.textContent = 'No se pudo buscar ahora. Reintentá o cargala manualmente abajo.';
     }
   }
 
@@ -689,16 +694,16 @@ function initCardPicker(pickerEl) {
     if (!file) return;
     try {
       pendingManualImage = await readUploadedImage(file);
-      showToast('Foto de carta cargada. Tocá "Usar esta carta".');
+      showToast('Foto cargada. Tocá "Usar esta carta".');
     } catch {
-      showToast('No se pudo leer esa imagen.');
+      showToast('No se pudo leer esa foto.');
     }
   });
 
   manualApply.addEventListener('click', () => {
     const name = manualName.value.trim();
     if (!name) {
-      showError('Escribí al menos el nombre de la carta para cargarla manualmente.');
+      showError('Escribí el nombre de la carta.');
       manualName.focus();
       return;
     }
@@ -707,7 +712,7 @@ function initCardPicker(pickerEl) {
       lang: activeLang,
       name,
       localId: '',
-      setName: manualSet.value.trim() || 'Edición Personalizada',
+      setName: manualSet.value.trim() || 'Mi colección',
       customDataUrl: pendingManualImage,
       isManual: true,
     };
@@ -718,7 +723,6 @@ function initCardPicker(pickerEl) {
     showToast(`Carta "${name}" guardada.`);
   });
 
-  // Inicializar con borrador existente si lo hubiera
   renderSelectedBanner();
 
   return { refresh: renderSelectedBanner };
@@ -741,8 +745,8 @@ async function generateResults(sourceState = state) {
   postersGrid.hidden = true;
 
   const payload = buildWrappedPayload(sourceState);
-  archetypeBanner.textContent = `ARQUETIPO 2026: ${payload.archetype.title}`;
-  resultsSubtitle.textContent = `${payload.trainerName}, acá tenés tus 3 diseños en 1080×1920 con las imágenes reales de tus cartas.`;
+  archetypeBanner.textContent = `Tu título 2026: ${payload.archetype.title}`;
+  resultsSubtitle.textContent = `${payload.trainerName}, elegí tu diseño favorito o descargá los 3 para compartir en WhatsApp.`;
 
   revokePreviousOutputs();
 
@@ -805,18 +809,18 @@ async function shareOutputKeys(keys) {
     .map((o) => new File([o.blob], o.filename, { type: 'image/png' }));
 
   if (!canShareFiles(files)) {
-    showToast('Tu navegador no admite compartir archivos directo; usá Descargar.');
+    showToast('Usá el botón Descargar para guardar tu imagen.');
     return;
   }
   try {
     await navigator.share({
       title: 'Mi Ucirón TCG Wrapped 2026',
-      text: 'Mi resumen Pokémon TCG 2026 en la comunidad de Ucirón TCG (www.ucirontcg.ar)',
+      text: 'Mi resumen Pokémon TCG 2026 en Ucirón TCG',
       files,
     });
   } catch (err) {
     if (err?.name !== 'AbortError') {
-      showToast('No se pudo abrir el menú de compartir.');
+      showToast('No se pudo abrir compartir.');
     }
   }
 }
@@ -830,7 +834,7 @@ function showToast(message) {
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => {
     toastEl.hidden = true;
-  }, 3000);
+  }, 2600);
 }
 
 function escapeHtml(str) {
@@ -849,7 +853,6 @@ function escapeAttr(str) {
 // Inicialización y eventos
 // --------------------------------------------------------------------------
 function init() {
-  // Precargar lista de sets de TCGdex en segundo plano para búsquedas instantáneas
   loadSets('en');
 
   trainerNameInput.value = state.trainerName || '';
@@ -876,7 +879,6 @@ function init() {
   const bestPicker = initCardPicker(document.getElementById('bestCardPicker'));
   const wishPicker = initCardPicker(document.getElementById('wishCardPicker'));
 
-  // Botones de portada
   document.getElementById('startBtn').addEventListener('click', () => {
     showScreen('quiz');
     goToStep(1);
@@ -895,10 +897,9 @@ function init() {
     wishPicker.refresh();
     saveDraft();
     await generateResults(state);
-    showToast('Ejemplo cargado. Tocá "Editar respuestas" para poner tus datos.');
+    showToast('Ejemplo listo. Tocá "Editar" para poner tus datos.');
   });
 
-  // Navegación del cuestionario
   prevStepBtn.addEventListener('click', () => {
     if (currentStep === 1) {
       showScreen('welcome');
@@ -917,7 +918,6 @@ function init() {
     }
   });
 
-  // Tabs móviles de variantes en Resultados
   document.querySelectorAll('.variant-tab').forEach((tab) => {
     tab.addEventListener('click', () => {
       const target = tab.dataset.variant;
@@ -932,25 +932,22 @@ function init() {
     });
   });
 
-  // Descargas individuales
   document.querySelectorAll('[data-download-one]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const variantKey = btn.dataset.downloadOne;
       const out = generatedOutputs?.[variantKey];
       if (!out) return;
       triggerBlobDownload(out.blob, out.filename);
-      showToast(`Descargando ${out.filename}`);
+      showToast('Imagen descargada.');
     });
   });
 
-  // Compartir individual (móvil)
   document.querySelectorAll('[data-share-one]').forEach((btn) => {
     btn.addEventListener('click', () => {
       shareOutputKeys([btn.dataset.shareOne]);
     });
   });
 
-  // Descargar las 3 juntas en ZIP
   document.getElementById('downloadZipBtn').addEventListener('click', async () => {
     if (!generatedOutputs) return;
     const btn = document.getElementById('downloadZipBtn');
@@ -961,17 +958,16 @@ function init() {
         blob: o.blob,
       }));
       const zipBlob = await createZipBlob(files);
-      const safeName = generatedOutputs.destello.filename.replace('-destello-uciron.png', '-pack-3-disenos.zip');
+      const safeName = generatedOutputs.destello.filename.replace('-clasico.png', '-wrapped-2026.zip');
       triggerBlobDownload(zipBlob, safeName);
-      showToast('Pack ZIP con las 3 imágenes descargado.');
+      showToast('Descargando los 3 diseños...');
     } catch {
-      showToast('No se pudo armar el ZIP. Probá "Guardar las 3 PNG".');
+      showToast('Probá con "Guardar los 3 sueltos".');
     } finally {
       btn.disabled = false;
     }
   });
 
-  // Guardar las 3 PNG por separado (ideal para galería de celular)
   document.getElementById('downloadAllSeparateBtn').addEventListener('click', () => {
     if (!generatedOutputs) return;
     const list = Object.values(generatedOutputs);
@@ -980,15 +976,13 @@ function init() {
         triggerBlobDownload(item.blob, item.filename);
       }, idx * 360);
     });
-    showToast('Descargando las 3 imágenes PNG...');
+    showToast('Guardando las 3 imágenes...');
   });
 
-  // Compartir las 3 juntas (Web Share API móvil)
   document.getElementById('shareAllBtn').addEventListener('click', () => {
     shareOutputKeys(['destello', 'dorada', 'analisis']);
   });
 
-  // Editar respuestas o empezar de cero
   document.getElementById('editAnswersBtn').addEventListener('click', () => {
     showScreen('quiz');
     goToStep(1);
@@ -1005,7 +999,6 @@ function init() {
     revokePreviousOutputs();
     showScreen('quiz');
     goToStep(1);
-    showToast('Listo, arrancamos un Wrapped nuevo.');
   });
 }
 

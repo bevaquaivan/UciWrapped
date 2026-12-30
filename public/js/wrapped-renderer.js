@@ -884,7 +884,7 @@ function renderAnalisis(ctx, data, assets) {
   fillRoundedRect(ctx, 76, 82, 928, 12, 4, topBarGrad);
 
   // Encabezado técnico pro
-  drawFittedText(ctx, 'ANÁLISIS ANUAL DE ENTRENADOR  ·  2026', 76, 144, {
+  drawFittedText(ctx, 'RESUMEN ANUAL TCG  ·  2026', 76, 144, {
     fontFamily: FONT_BODY,
     weight: 700,
     maxSize: 25,
@@ -1106,7 +1106,7 @@ function renderAnalisis(ctx, data, assets) {
   fillRoundedRect(ctx, 76, footBoxY, 928, 152, 18, 'rgba(10, 16, 30, 0.88)');
   strokeRoundedRect(ctx, 76, footBoxY, 928, 152, 18, 'rgba(61, 255, 92, 0.35)', 1.8);
 
-  drawFittedText(ctx, 'HIGHLIGHT DE LA COMUNIDAD 2026', 110, footBoxY + 48, {
+  drawFittedText(ctx, 'MEJOR MOMENTO DEL 2026', 110, footBoxY + 48, {
     fontFamily: FONT_BODY,
     weight: 700,
     maxSize: 23,
@@ -1169,9 +1169,9 @@ export async function renderAllWrappedDesigns(data) {
   const assets = { logos, bestCardImg, wishCardImg };
 
   const variants = [
-    { key: 'destello', suffix: 'destello-uciron', draw: renderDestello },
-    { key: 'dorada', suffix: 'edicion-dorada', draw: renderDorada },
-    { key: 'analisis', suffix: 'modo-analisis', draw: renderAnalisis },
+    { key: 'destello', suffix: 'clasico', draw: renderDestello },
+    { key: 'dorada', suffix: 'duelo-26-27', draw: renderDorada },
+    { key: 'analisis', suffix: 'ficha-pro', draw: renderAnalisis },
   ];
 
   const outputs = {};
