@@ -283,41 +283,92 @@ body {
   flex-shrink: 0;
 }
 
-/* Abanico visual de las 3 variantes en portada */
+/* Abanico visual con cartas Pokémon oficiales reales en portada */
 .welcome-showcase {
+  position: relative;
   display: flex;
   justify-content: center;
   align-items: center;
   min-height: 410px;
 }
 
+.hero-card-fan {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hero-float-card {
+  position: absolute;
+  width: 112px;
+  aspect-ratio: 245 / 342;
+  border-radius: 10px;
+  object-fit: cover;
+  box-shadow: 0 18px 36px rgba(4, 2, 16, 0.72);
+  border: 1.5px solid rgba(255, 255, 255, 0.22);
+  opacity: 0.72;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+}
+
+.hero-float-left {
+  left: -10px;
+  bottom: 18px;
+  transform: rotate(-19deg);
+}
+
+.hero-float-right {
+  right: -10px;
+  top: 8px;
+  transform: rotate(18deg);
+}
+
+.welcome-showcase:hover .hero-float-left {
+  transform: rotate(-23deg) translate(-6px, -4px);
+  opacity: 0.9;
+}
+
+.welcome-showcase:hover .hero-float-right {
+  transform: rotate(22deg) translate(6px, -4px);
+  opacity: 0.9;
+}
+
 .showcase-stack {
   position: relative;
-  width: 310px;
-  height: 390px;
+  z-index: 1;
+  width: 332px;
+  height: 392px;
 }
 
 .mini-poster {
   position: absolute;
-  width: 204px;
-  height: 342px;
+  width: 214px;
+  height: 350px;
   border-radius: 18px;
-  padding: 18px 16px;
+  padding: 15px 13px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
-  box-shadow: 0 22px 46px rgba(4, 2, 16, 0.65);
+  box-shadow: 0 22px 46px rgba(4, 2, 16, 0.7);
   border: 1px solid rgba(255, 255, 255, 0.16);
   transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mini-card-art {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border-radius: inherit;
 }
 
 .poster-pro {
   left: 0;
   top: 26px;
-  transform: rotate(-10deg);
+  transform: rotate(-11deg);
   background: linear-gradient(155deg, #0a1432 0%, #090d16 65%, #071e15 100%);
-  border-color: rgba(61, 255, 92, 0.35);
+  border-color: rgba(61, 255, 92, 0.42);
 }
 
 .poster-pro .mini-poster-bar {
@@ -328,30 +379,34 @@ body {
 }
 
 .poster-pro .mini-poster-card-slot {
-  width: 106px;
-  height: 146px;
-  border-radius: 10px;
-  background: linear-gradient(145deg, rgba(0, 71, 255, 0.35), rgba(61, 255, 92, 0.16));
-  border: 1.5px solid rgba(61, 255, 92, 0.45);
+  width: 120px;
+  aspect-ratio: 245 / 342;
+  border-radius: 9px;
+  overflow: hidden;
+  border: 1.5px solid rgba(61, 255, 92, 0.55);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55);
 }
 
 .poster-clasico {
   right: 0;
-  top: 28px;
-  transform: rotate(10deg);
+  top: 26px;
+  transform: rotate(11deg);
   background:
     radial-gradient(circle at 25% 15%, rgba(62, 68, 251, 0.52), transparent 55%),
     radial-gradient(circle at 80% 85%, rgba(198, 63, 242, 0.45), transparent 55%),
     #120831;
-  border-color: rgba(224, 152, 255, 0.45);
+  border-color: rgba(224, 152, 255, 0.48);
 }
 
 .poster-duelo-front {
-  left: 53px;
-  top: 10px;
+  left: 59px;
+  top: 6px;
   z-index: 3;
-  background: linear-gradient(160deg, #270e36 0%, #12071e 65%, #2d1a0b 100%);
-  border-color: rgba(246, 190, 69, 0.52);
+  background:
+    radial-gradient(circle at 85% 15%, rgba(246, 190, 69, 0.24), transparent 50%),
+    radial-gradient(circle at 18% 82%, rgba(255, 29, 185, 0.22), transparent 52%),
+    #140821;
+  border-color: rgba(246, 190, 69, 0.62);
 }
 
 .mini-poster-head-row {
@@ -375,16 +430,21 @@ body {
   justify-content: center;
 }
 
-.poster-duelo-front .mini-poster-dual div {
-  width: 78px;
-  height: 112px;
-  border-radius: 9px;
-  background: linear-gradient(160deg, rgba(246, 190, 69, 0.28), rgba(255, 29, 185, 0.24));
-  border: 1px solid rgba(246, 190, 69, 0.5);
+.poster-duelo-front .mini-dual-slot {
+  width: 88px;
+  aspect-ratio: 245 / 342;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1.5px solid rgba(246, 190, 69, 0.65);
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.55);
+}
+
+.poster-duelo-front .mini-dual-slot:last-child {
+  border-color: rgba(255, 29, 185, 0.7);
 }
 
 .mini-poster-logo {
-  height: 24px;
+  height: 20px;
   width: auto;
   object-fit: contain;
 }
@@ -397,21 +457,12 @@ body {
 }
 
 .mini-poster-hero-card {
-  width: 116px;
-  height: 158px;
-  border-radius: 12px;
-  background: linear-gradient(145deg, rgba(62, 68, 251, 0.4), rgba(198, 63, 242, 0.34));
-  border: 1.5px solid rgba(255, 255, 255, 0.32);
-  display: grid;
-  place-items: center;
-  box-shadow: 0 12px 28px rgba(10, 4, 30, 0.55);
-}
-
-.mini-poster-emblem {
-  width: 64px;
-  height: 64px;
-  object-fit: contain;
-  opacity: 0.92;
+  width: 126px;
+  aspect-ratio: 245 / 342;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1.5px solid rgba(224, 152, 255, 0.55);
+  box-shadow: 0 12px 26px rgba(10, 4, 30, 0.6);
 }
 
 .mini-poster-lines {
@@ -422,22 +473,22 @@ body {
 }
 
 .mini-poster-lines span {
-  height: 7px;
+  height: 6px;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.16);
 }
 
 .mini-poster-lines span:last-child {
-  width: 68%;
+  width: 66%;
   margin: 0 auto;
 }
 
 .showcase-stack:hover .poster-pro {
-  transform: rotate(-14deg) translateX(-14px);
+  transform: rotate(-15deg) translateX(-14px);
 }
 
 .showcase-stack:hover .poster-clasico {
-  transform: rotate(14deg) translateX(14px);
+  transform: rotate(15deg) translateX(14px);
 }
 
 .showcase-stack:hover .poster-duelo-front {
@@ -1419,10 +1470,31 @@ body {
     min-height: 50px;
   }
 
+  .welcome-showcase {
+    overflow: hidden;
+    padding: 8px 0 4px;
+    min-height: 315px;
+  }
+
+  .hero-float-card {
+    width: 76px;
+    opacity: 0.62;
+  }
+
+  .hero-float-left {
+    left: 6px;
+    bottom: 24px;
+  }
+
+  .hero-float-right {
+    right: 6px;
+    top: 12px;
+  }
+
   .showcase-stack {
-    transform: scale(0.86);
+    transform: scale(0.84);
     transform-origin: center top;
-    height: 325px;
+    height: 318px;
   }
 
   .quiz-progress-bar-wrap {

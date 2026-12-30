@@ -1001,8 +1001,9 @@ function renderAnalisis(ctx, data, assets) {
     align: 'right',
   });
 
-  fillRoundedRect(ctx, 346, targetY + 280, 622, 24, 999, 'rgba(255, 255, 255, 0.1)');
-  fillRoundedRect(ctx, 346, targetY + 280, 560, 24, 999, topBarGrad);
+  fillRoundedRect(ctx, 346, targetY + 280, 622, 24, 999, 'rgba(255, 255, 255, 0.12)');
+  fillRoundedRect(ctx, 346, targetY + 280, 622, 24, 999, topBarGrad);
+  strokeRoundedRect(ctx, 346, targetY + 280, 622, 24, 999, 'rgba(255, 255, 255, 0.35)', 1.5);
 
   // Caja de momento destacado
   const footBoxY = 1444;
