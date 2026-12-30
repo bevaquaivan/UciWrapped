@@ -639,10 +639,25 @@ function initCardPicker(pickerEl) {
     }
   }
 
-  searchBtn.addEventListener('click', () => runSearch());
+  let debounceTimer = null;
+  searchInput.addEventListener('input', () => {
+    clearTimeout(debounceTimer);
+    const val = searchInput.value.trim();
+    if (val.length < 3) return;
+    debounceTimer = setTimeout(() => {
+      runSearch(val);
+    }, 450);
+  });
+
+  searchBtn.addEventListener('click', () => {
+    clearTimeout(debounceTimer);
+    runSearch();
+  });
   searchInput.addEventListener('keydown', (e) => {
     if (e.key === 'Enter') {
       e.preventDefault();
+      clearTimeout(debounceTimer);
+      searchInput.blur();
       runSearch();
     }
   });
@@ -892,19 +907,54 @@ function init() {
     }
   });
 
-  document.querySelectorAll('.variant-tab').forEach((tab) => {
-    tab.addEventListener('click', () => {
-      const target = tab.dataset.variant;
-      document.querySelectorAll('.variant-tab').forEach((t) => {
-        const active = t === tab;
-        t.classList.toggle('is-active', active);
-        t.setAttribute('aria-selected', String(active));
-      });
-      document.querySelectorAll('.poster-card').forEach((card) => {
-        card.classList.toggle('is-focused', card.dataset.variantCard === target);
-      });
+  const VARIANT_ORDER = ['dorada', 'destello', 'analisis'];
+  let activeVariant = 'dorada';
+
+  function selectVariant(target) {
+    if (!VARIANT_ORDER.includes(target)) return;
+    activeVariant = target;
+    document.querySelectorAll('.variant-tab').forEach((t) => {
+      const active = t.dataset.variant === target;
+      t.classList.toggle('is-active', active);
+      t.setAttribute('aria-selected', String(active));
     });
+    document.querySelectorAll('.poster-card').forEach((card) => {
+      card.classList.toggle('is-focused', card.dataset.variantCard === target);
+    });
+  }
+
+  document.querySelectorAll('.variant-tab').forEach((tab) => {
+    tab.addEventListener('click', () => selectVariant(tab.dataset.variant));
   });
+
+  // Deslizar izquierda/derecha en celular para cambiar entre los 3 diseños
+  let touchStartX = 0;
+  let touchStartY = 0;
+  postersGrid.addEventListener(
+    'touchstart',
+    (e) => {
+      if (e.touches.length !== 1) return;
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+    },
+    { passive: true }
+  );
+  postersGrid.addEventListener(
+    'touchend',
+    (e) => {
+      if (!e.changedTouches.length) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const dy = e.changedTouches[0].clientY - touchStartY;
+      if (Math.abs(dx) < 48 || Math.abs(dx) < Math.abs(dy) * 1.2) return;
+      const idx = VARIANT_ORDER.indexOf(activeVariant);
+      const nextIdx = dx < 0 ? (idx + 1) % VARIANT_ORDER.length : (idx - 1 + VARIANT_ORDER.length) % VARIANT_ORDER.length;
+      selectVariant(VARIANT_ORDER[nextIdx]);
+    },
+    { passive: true }
+  );
+
+  // Asegurar que Duelo 26/27 arranque seleccionado por defecto
+  selectVariant('dorada');
 
   document.querySelectorAll('[data-download-one]').forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -927,16 +977,15 @@ function init() {
     const btn = document.getElementById('downloadZipBtn');
     btn.disabled = true;
     try {
-      const files = Object.values(generatedOutputs).map((o) => ({
-        name: o.filename,
-        blob: o.blob,
-      }));
+      const files = VARIANT_ORDER.map((k) => generatedOutputs[k])
+        .filter(Boolean)
+        .map((o) => ({ name: o.filename, blob: o.blob }));
       const zipBlob = await createZipBlob(files);
       const safeName = generatedOutputs.destello.filename.replace('-clasico.png', '-wrapped-2026.zip');
       triggerBlobDownload(zipBlob, safeName);
-      showToast('Descargando los 3 diseños...');
+      showToast('Descargando carpeta con los 3 diseños...');
     } catch {
-      showToast('Probá con "Guardar los 3 sueltos".');
+      showToast('Probá con "Guardar las 3 imágenes".');
     } finally {
       btn.disabled = false;
     }
@@ -944,17 +993,17 @@ function init() {
 
   document.getElementById('downloadAllSeparateBtn').addEventListener('click', () => {
     if (!generatedOutputs) return;
-    const list = Object.values(generatedOutputs);
+    const list = VARIANT_ORDER.map((k) => generatedOutputs[k]).filter(Boolean);
     list.forEach((item, idx) => {
       setTimeout(() => {
         triggerBlobDownload(item.blob, item.filename);
-      }, idx * 360);
+      }, idx * 420);
     });
     showToast('Guardando las 3 imágenes...');
   });
 
   document.getElementById('shareAllBtn').addEventListener('click', () => {
-    shareOutputKeys(['destello', 'dorada', 'analisis']);
+    shareOutputKeys(VARIANT_ORDER);
   });
 
   document.getElementById('editAnswersBtn').addEventListener('click', () => {
@@ -970,6 +1019,7 @@ function init() {
     bestPicker.refresh();
     wishPicker.refresh();
     revokePreviousOutputs();
+    selectVariant('dorada');
     showScreen('quiz');
     goToStep(1);
   });

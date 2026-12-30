@@ -57,7 +57,7 @@
         <div class="welcome-copy">
           <h1 id="welcomeTitle" class="display-title">TU AÑO POKÉMON TCG EN UCIRÓN</h1>
           <p class="welcome-lead">
-            Respondé unas preguntas rápidas sobre tus sobres y tus cartas favoritas, y llevate 3 diseños distintos listos para compartir en el grupo de WhatsApp.
+            Respondé unas preguntas rápidas sobre tus sobres y tus cartas favoritas, y llevate 3 diseños listos para compartir en WhatsApp.
           </p>
 
           <div class="welcome-actions">
@@ -78,7 +78,7 @@
           </div>
         </div>
 
-        <!-- Abanico visual de los 3 diseños -->
+        <!-- Abanico visual de los 3 diseños (Duelo 26/27 protagonista) -->
         <div class="welcome-showcase" aria-hidden="true">
           <div class="showcase-stack">
             <div class="mini-poster poster-pro">
@@ -89,21 +89,23 @@
                 <span></span><span></span>
               </div>
             </div>
-            <div class="mini-poster poster-duelo">
-              <div class="mini-poster-seal"></div>
-              <span class="mini-poster-name">DUELO 26/27</span>
-              <div class="mini-poster-dual">
-                <div></div><div></div>
-              </div>
-              <div class="mini-poster-lines">
-                <span></span><span></span>
-              </div>
-            </div>
             <div class="mini-poster poster-clasico">
               <img src="assets/logos/logo-04-mono-blanco.png" alt="" class="mini-poster-logo" />
               <span class="mini-poster-name">CLÁSICO</span>
               <div class="mini-poster-hero-card">
                 <img src="assets/logos/cirulo-logo-02-negativo.png" alt="" class="mini-poster-emblem" />
+              </div>
+              <div class="mini-poster-lines">
+                <span></span><span></span>
+              </div>
+            </div>
+            <div class="mini-poster poster-duelo-front">
+              <div class="mini-poster-head-row">
+                <span class="mini-poster-name">DUELO 26/27</span>
+                <img src="assets/logos/cirulo-logo-02-negativo.png" alt="" class="mini-poster-seal-img" />
+              </div>
+              <div class="mini-poster-dual">
+                <div></div><div></div>
               </div>
               <div class="mini-poster-lines">
                 <span></span><span></span>
@@ -163,11 +165,11 @@
           <div class="quiz-step" data-step="4" hidden>
             <h2 class="step-title">¿CUÁL FUE TU MEJOR CARTA DEL AÑO?</h2>
             <p class="step-hint">
-              Escribí el Pokémon (si sabés el número, sumalo: ej. <code>Charizard 199</code>) y tocá la carta exacta.
+              Buscá el Pokémon (ej. <code>Charizard 199</code> o <code>Mewtwo</code>) y tocá la carta exacta.
             </p>
 
             <div class="card-picker" id="bestCardPicker" data-picker-key="bestCard">
-              <div class="picker-search-row">
+              <div class="picker-search-box">
                 <div class="search-input-wrap">
                   <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <circle cx="11" cy="11" r="8"></circle>
@@ -177,22 +179,25 @@
                     type="search"
                     id="bestCardSearch"
                     class="text-input search-input"
-                    placeholder="Ej: Umbreon ex, Charizard 199, Pikachu..."
+                    placeholder="Escribí el Pokémon o número..."
+                    enterkeyhint="search"
                     autocomplete="off"
                   />
                 </div>
-                <div class="lang-toggle" role="group" aria-label="Idioma de cartas">
-                  <button type="button" class="lang-btn is-active" data-lang="en">EN</button>
-                  <button type="button" class="lang-btn" data-lang="es">ES</button>
+                <div class="picker-controls-row">
+                  <div class="lang-toggle" role="group" aria-label="Idioma de cartas">
+                    <button type="button" class="lang-btn is-active" data-lang="en">EN</button>
+                    <button type="button" class="lang-btn" data-lang="es">ES</button>
+                  </div>
+                  <button type="button" class="btn btn-secondary picker-search-btn" data-action="search">Buscar carta</button>
                 </div>
-                <button type="button" class="btn btn-secondary picker-search-btn" data-action="search">Buscar</button>
               </div>
 
               <div class="quick-chips" aria-label="Búsquedas rápidas">
                 <button type="button" class="quick-chip" data-query="Charizard ex">Charizard ex</button>
                 <button type="button" class="quick-chip" data-query="Umbreon ex">Umbreon ex</button>
                 <button type="button" class="quick-chip" data-query="Pikachu ex">Pikachu ex</button>
-                <button type="button" class="quick-chip" data-query="Mew ex">Mew ex</button>
+                <button type="button" class="quick-chip" data-query="Mewtwo">Mewtwo</button>
                 <button type="button" class="quick-chip" data-query="Gengar">Gengar</button>
                 <button type="button" class="quick-chip" data-query="Rayquaza">Rayquaza</button>
               </div>
@@ -238,7 +243,7 @@
             <p class="step-hint">Buscá esa carta que ya tenés en la mira para el año que viene.</p>
 
             <div class="card-picker" id="wishCardPicker" data-picker-key="wishCard">
-              <div class="picker-search-row">
+              <div class="picker-search-box">
                 <div class="search-input-wrap">
                   <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <circle cx="11" cy="11" r="8"></circle>
@@ -248,22 +253,25 @@
                     type="search"
                     id="wishCardSearch"
                     class="text-input search-input"
-                    placeholder="Ej: Lugia V, Mewtwo, Rayquaza, Umbreon..."
+                    placeholder="Escribí el Pokémon o número..."
+                    enterkeyhint="search"
                     autocomplete="off"
                   />
                 </div>
-                <div class="lang-toggle" role="group" aria-label="Idioma de cartas">
-                  <button type="button" class="lang-btn is-active" data-lang="en">EN</button>
-                  <button type="button" class="lang-btn" data-lang="es">ES</button>
+                <div class="picker-controls-row">
+                  <div class="lang-toggle" role="group" aria-label="Idioma de cartas">
+                    <button type="button" class="lang-btn is-active" data-lang="en">EN</button>
+                    <button type="button" class="lang-btn" data-lang="es">ES</button>
+                  </div>
+                  <button type="button" class="btn btn-secondary picker-search-btn" data-action="search">Buscar carta</button>
                 </div>
-                <button type="button" class="btn btn-secondary picker-search-btn" data-action="search">Buscar</button>
               </div>
 
               <div class="quick-chips" aria-label="Búsquedas rápidas">
                 <button type="button" class="quick-chip" data-query="Umbreon VMAX">Umbreon VMAX</button>
+                <button type="button" class="quick-chip" data-query="Giratina V">Giratina V</button>
                 <button type="button" class="quick-chip" data-query="Lugia V">Lugia V</button>
                 <button type="button" class="quick-chip" data-query="Mewtwo">Mewtwo</button>
-                <button type="button" class="quick-chip" data-query="Giratina V">Giratina V</button>
                 <button type="button" class="quick-chip" data-query="Charizard">Charizard</button>
                 <button type="button" class="quick-chip" data-query="Gardevoir ex">Gardevoir ex</button>
               </div>
@@ -341,14 +349,14 @@
     </section>
 
     <!-- ================================================================
-         PANTALLA 2: RESULTADOS — 3 DISEÑOS LISTOS PARA COMPARTIR
+         PANTALLA 2: RESULTADOS — DUELO 26/27 POR DEFECTO
          ================================================================ -->
     <section id="screenResults" class="screen screen-results" aria-labelledby="resultsTitle" hidden>
       <div class="results-header">
         <div>
           <h1 id="resultsTitle" class="display-title results-title">¡LISTO TU WRAPPED 2026!</h1>
           <p id="resultsSubtitle" class="results-sub">
-            Elegí el diseño que más te guste o descargá los 3 para compartir en WhatsApp.
+            Elegí el diseño que más te guste para descargar o compartir en WhatsApp.
           </p>
         </div>
         <div class="results-header-actions">
@@ -365,43 +373,13 @@
         </div>
       </div>
 
-      <!-- Barra de descarga completa -->
-      <div class="batch-bar">
-        <div class="batch-info">
-          <strong id="archetypeBanner">MAESTRO DEL PULL</strong>
-        </div>
-        <div class="batch-buttons">
-          <button type="button" id="downloadZipBtn" class="btn btn-primary">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-              <polyline points="7 10 12 15 17 10"></polyline>
-              <line x1="12" y1="15" x2="12" y2="3"></line>
-            </svg>
-            <span>Descargar los 3 (.ZIP)</span>
-          </button>
-          <button type="button" id="downloadAllSeparateBtn" class="btn btn-secondary">
-            <span>Guardar los 3 sueltos</span>
-          </button>
-          <button type="button" id="shareAllBtn" class="btn btn-whatsapp" hidden>
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="18" cy="5" r="3"></circle>
-              <circle cx="6" cy="12" r="3"></circle>
-              <circle cx="18" cy="19" r="3"></circle>
-              <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
-              <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
-            </svg>
-            <span>Compartir los 3</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- Selector móvil -->
+      <!-- Selector móvil (Duelo 26/27 primero y activo por defecto) -->
       <div class="variant-tabs" role="tablist" aria-label="Elegir diseño">
-        <button type="button" class="variant-tab is-active" role="tab" aria-selected="true" data-variant="destello">
-          Clásico
-        </button>
-        <button type="button" class="variant-tab" role="tab" aria-selected="false" data-variant="dorada">
+        <button type="button" class="variant-tab is-active" role="tab" aria-selected="true" data-variant="dorada">
           Duelo 26/27
+        </button>
+        <button type="button" class="variant-tab" role="tab" aria-selected="false" data-variant="destello">
+          Clásico
         </button>
         <button type="button" class="variant-tab" role="tab" aria-selected="false" data-variant="analisis">
           Ficha Pro
@@ -413,24 +391,24 @@
         <p>Armando tu resumen...</p>
       </div>
 
-      <!-- Galería de las 3 imágenes -->
+      <!-- Galería de las 3 imágenes (Duelo 26/27 primero y por defecto) -->
       <div id="postersGrid" class="posters-grid">
-        <article class="poster-card is-focused" data-variant-card="destello">
-          <h2 class="poster-name">CLÁSICO</h2>
+        <article class="poster-card is-focused" data-variant-card="dorada">
+          <h2 class="poster-name">DUELO 26/27</h2>
           <div class="poster-canvas-wrap">
-            <img id="previewDestello" alt="Resumen Clásico Uciron Wrapped 2026" class="poster-preview-img" />
+            <img id="previewDorada" alt="Resumen Duelo 26/27 Uciron Wrapped 2026" class="poster-preview-img" />
           </div>
           <div class="poster-actions">
-            <button type="button" class="btn btn-primary btn-block" data-download-one="destello">
-              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <button type="button" class="btn btn-primary btn-block" data-download-one="dorada">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
                 <polyline points="7 10 12 15 17 10"></polyline>
                 <line x1="12" y1="15" x2="12" y2="3"></line>
               </svg>
-              <span>Descargar</span>
+              <span>Descargar imagen</span>
             </button>
-            <button type="button" class="btn btn-ghost btn-icon-only" data-share-one="destello" title="Compartir" aria-label="Compartir diseño Clásico" hidden>
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <button type="button" class="btn btn-whatsapp btn-icon-only" data-share-one="dorada" title="Compartir" aria-label="Compartir diseño Duelo 26/27" hidden>
+              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <circle cx="18" cy="5" r="3"></circle>
                 <circle cx="6" cy="12" r="3"></circle>
                 <circle cx="18" cy="19" r="3"></circle>
@@ -441,22 +419,22 @@
           </div>
         </article>
 
-        <article class="poster-card" data-variant-card="dorada">
-          <h2 class="poster-name">DUELO 26/27</h2>
+        <article class="poster-card" data-variant-card="destello">
+          <h2 class="poster-name">CLÁSICO</h2>
           <div class="poster-canvas-wrap">
-            <img id="previewDorada" alt="Resumen Duelo 26/27 Uciron Wrapped 2026" class="poster-preview-img" />
+            <img id="previewDestello" alt="Resumen Clásico Uciron Wrapped 2026" class="poster-preview-img" />
           </div>
           <div class="poster-actions">
-            <button type="button" class="btn btn-primary btn-block" data-download-one="dorada">
-              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <button type="button" class="btn btn-primary btn-block" data-download-one="destello">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
                 <polyline points="7 10 12 15 17 10"></polyline>
                 <line x1="12" y1="15" x2="12" y2="3"></line>
               </svg>
-              <span>Descargar</span>
+              <span>Descargar imagen</span>
             </button>
-            <button type="button" class="btn btn-ghost btn-icon-only" data-share-one="dorada" title="Compartir" aria-label="Compartir diseño Duelo 26/27" hidden>
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <button type="button" class="btn btn-whatsapp btn-icon-only" data-share-one="destello" title="Compartir" aria-label="Compartir diseño Clásico" hidden>
+              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <circle cx="18" cy="5" r="3"></circle>
                 <circle cx="6" cy="12" r="3"></circle>
                 <circle cx="18" cy="19" r="3"></circle>
@@ -474,15 +452,15 @@
           </div>
           <div class="poster-actions">
             <button type="button" class="btn btn-primary btn-block" data-download-one="analisis">
-              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
                 <polyline points="7 10 12 15 17 10"></polyline>
                 <line x1="12" y1="15" x2="12" y2="3"></line>
               </svg>
-              <span>Descargar</span>
+              <span>Descargar imagen</span>
             </button>
-            <button type="button" class="btn btn-ghost btn-icon-only" data-share-one="analisis" title="Compartir" aria-label="Compartir diseño Ficha Pro" hidden>
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <button type="button" class="btn btn-whatsapp btn-icon-only" data-share-one="analisis" title="Compartir" aria-label="Compartir diseño Ficha Pro" hidden>
+              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <circle cx="18" cy="5" r="3"></circle>
                 <circle cx="6" cy="12" r="3"></circle>
                 <circle cx="18" cy="19" r="3"></circle>
@@ -493,12 +471,42 @@
           </div>
         </article>
       </div>
+
+      <!-- Barra para bajar o compartir los 3 juntos (pensada para celular) -->
+      <div class="batch-bar">
+        <div class="batch-info">
+          <strong id="archetypeBanner">MAESTRO DEL PULL</strong>
+          <span>¿Te gustaron todos? Guardá los 3 juntos en tu celu.</span>
+        </div>
+        <div class="batch-buttons">
+          <button type="button" id="shareAllBtn" class="btn btn-whatsapp" hidden>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="18" cy="5" r="3"></circle>
+              <circle cx="6" cy="12" r="3"></circle>
+              <circle cx="18" cy="19" r="3"></circle>
+              <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+              <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+            </svg>
+            <span>Compartir las 3 imágenes</span>
+          </button>
+          <button type="button" id="downloadAllSeparateBtn" class="btn btn-secondary">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            <span>Guardar las 3 imágenes</span>
+          </button>
+          <button type="button" id="downloadZipBtn" class="link-btn zip-fallback-link">
+            o descargar juntas en una carpeta (.zip)
+          </button>
+        </div>
+      </div>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="footer-inner">
-      <img src="assets/logos/logo-04-mono-blanco.png" alt="Uciron TCG" class="footer-logo" />
       <p class="footer-text">
         <a href="https://www.ucirontcg.ar" target="_blank" rel="noopener noreferrer">www.ucirontcg.ar</a>
       </p>
