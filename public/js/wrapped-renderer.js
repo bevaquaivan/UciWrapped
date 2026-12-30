@@ -322,11 +322,15 @@ function renderDestello(ctx, data, assets) {
     [890, 1740, 340, '#C63FF2', 0.24],
   ]);
 
-  // Logo oficial mono-blanco SIN SOMBRA
-  drawCleanLogo(ctx, assets.logos.monoWhite, CANVAS_W / 2, 66, 76);
+  // Encabezado limpio (logo va al pie igual en los 3 diseños)
+  drawFittedText(ctx, 'MI 2026 EN UCIRÓN', CANVAS_W / 2, 108, {
+    fontFamily: FONT_BODY,
+    weight: 800,
+    maxSize: 30,
+    color: '#E098FF',
+  });
 
-  // Nombre grande + subtítulo ameno
-  drawFittedText(ctx, data.trainerName, CANVAS_W / 2, 224, {
+  drawFittedText(ctx, data.trainerName, CANVAS_W / 2, 192, {
     fontFamily: FONT_DISPLAY,
     weight: 400,
     maxSize: 78,
@@ -337,28 +341,28 @@ function renderDestello(ctx, data, assets) {
     shadow: true,
   });
 
-  drawFittedText(ctx, `MI 2026 EN UCIRÓN  ·  ${data.archetype.title}`, CANVAS_W / 2, 276, {
+  drawFittedText(ctx, data.archetype.title, CANVAS_W / 2, 244, {
     fontFamily: FONT_BODY,
-    weight: 700,
+    weight: 800,
     maxSize: 32,
     minSize: 24,
     maxWidth: 920,
-    color: '#E098FF',
-  });
-
-  // Etiqueta carta protagonista
-  drawFittedText(ctx, 'MI MEJOR CARTA DEL 2026', CANVAS_W / 2, 338, {
-    fontFamily: FONT_BODY,
-    weight: 800,
-    maxSize: 30,
     color: '#F6BE45',
   });
 
-  // Carta protagonista (412 × 574)
-  const cardW = 412;
-  const cardH = 574;
+  // Etiqueta carta protagonista
+  drawFittedText(ctx, 'MI MEJOR CARTA DEL 2026', CANVAS_W / 2, 304, {
+    fontFamily: FONT_BODY,
+    weight: 800,
+    maxSize: 29,
+    color: '#E098FF',
+  });
+
+  // Carta protagonista (406 × 566)
+  const cardW = 406;
+  const cardH = 566;
   const cardX = (CANVAS_W - cardW) / 2;
-  const cardY = 362;
+  const cardY = 326;
   const cardBorder = ctx.createLinearGradient(cardX, cardY, cardX + cardW, cardY + cardH);
   cardBorder.addColorStop(0, '#E098FF');
   cardBorder.addColorStop(0.5, '#3E44FB');
@@ -372,8 +376,8 @@ function renderDestello(ctx, data, assets) {
     accentColor: '#E098FF',
   });
 
-  // Nombre y detalle de la mejor carta (grandes y claros)
-  drawFittedText(ctx, data.bestCard?.name || 'Mi carta del año', CANVAS_W / 2, 996, {
+  // Nombre y detalle de la mejor carta
+  drawFittedText(ctx, data.bestCard?.name || 'Mi carta del año', CANVAS_W / 2, 950, {
     fontFamily: FONT_DISPLAY,
     weight: 400,
     maxSize: 50,
@@ -385,7 +389,7 @@ function renderDestello(ctx, data, assets) {
   });
 
   const bestMetaLine = [formatCardSubtitle(data.bestCard), data.howGotLabel].filter(Boolean).join(' · ');
-  drawFittedText(ctx, bestMetaLine || 'Temporada 2026', CANVAS_W / 2, 1042, {
+  drawFittedText(ctx, bestMetaLine || 'Temporada 2026', CANVAS_W / 2, 994, {
     fontFamily: FONT_BODY,
     weight: 700,
     maxSize: 30,
@@ -394,14 +398,13 @@ function renderDestello(ctx, data, assets) {
     color: '#E3DDF7',
   });
 
-  // Grilla 2×2 amplia y super legible (en vez de 3 columnas chicas)
+  // Grilla 2×2 amplia y super legible
   const gridX = 74;
   const boxGap = 24;
   const boxW = (932 - boxGap) / 2;
 
-  // Fila 1: Sobres + Mes de ingreso
-  const row1Y = 1084;
-  const row1H = 148;
+  const row1Y = 1034;
+  const row1H = 142;
   const row1Cards = [
     { x: gridX, label: 'ESTE AÑO ABRÍ...', value: data.packsLabel, accent: '#E098FF' },
     { x: gridX + boxW + boxGap, label: 'ME SUMÉ EN...', value: data.joinMonthLabel, accent: '#F6BE45' },
@@ -411,7 +414,7 @@ function renderDestello(ctx, data, assets) {
     fillRoundedRect(ctx, c.x, row1Y, boxW, row1H, 22, 'rgba(20, 13, 48, 0.86)');
     strokeRoundedRect(ctx, c.x, row1Y, boxW, row1H, 22, 'rgba(224, 152, 255, 0.32)', 2);
 
-    drawFittedText(ctx, c.label, c.x + boxW / 2, row1Y + 50, {
+    drawFittedText(ctx, c.label, c.x + boxW / 2, row1Y + 48, {
       fontFamily: FONT_BODY,
       weight: 800,
       maxSize: 28,
@@ -420,7 +423,7 @@ function renderDestello(ctx, data, assets) {
       color: c.accent,
     });
 
-    drawFittedText(ctx, c.value, c.x + boxW / 2, row1Y + 114, {
+    drawFittedText(ctx, c.value, c.x + boxW / 2, row1Y + 110, {
       fontFamily: FONT_DISPLAY,
       weight: 400,
       maxSize: 44,
@@ -431,9 +434,8 @@ function renderDestello(ctx, data, assets) {
     });
   });
 
-  // Fila 2: Set favorito + Estilo
-  const row2Y = 1254;
-  const row2H = 138;
+  const row2Y = 1196;
+  const row2H = 136;
   const row2Cards = [
     { x: gridX, label: 'MI SET FAVORITO', value: data.favSet, accent: '#3DFF5C' },
     { x: gridX + boxW + boxGap, label: 'MI ESTILO TCG', value: data.profileLabel, accent: '#E098FF' },
@@ -443,7 +445,7 @@ function renderDestello(ctx, data, assets) {
     fillRoundedRect(ctx, c.x, row2Y, boxW, row2H, 22, 'rgba(20, 13, 48, 0.86)');
     strokeRoundedRect(ctx, c.x, row2Y, boxW, row2H, 22, 'rgba(224, 152, 255, 0.28)', 2);
 
-    drawFittedText(ctx, c.label, c.x + boxW / 2, row2Y + 48, {
+    drawFittedText(ctx, c.label, c.x + boxW / 2, row2Y + 46, {
       fontFamily: FONT_BODY,
       weight: 800,
       maxSize: 27,
@@ -452,7 +454,7 @@ function renderDestello(ctx, data, assets) {
       color: c.accent,
     });
 
-    drawFittedText(ctx, c.value, c.x + boxW / 2, row2Y + 106, {
+    drawFittedText(ctx, c.value, c.x + boxW / 2, row2Y + 104, {
       fontFamily: FONT_DISPLAY,
       weight: 400,
       maxSize: 38,
@@ -463,16 +465,16 @@ function renderDestello(ctx, data, assets) {
     });
   });
 
-  // Panel horizontal Objetivo 2027 (grande y limpio)
-  const wishY = 1418;
-  const wishH = 226;
+  // Panel horizontal Objetivo 2027
+  const wishY = 1354;
+  const wishH = 212;
   fillRoundedRect(ctx, 74, wishY, 932, wishH, 24, 'rgba(18, 11, 44, 0.9)');
   const wishBorder = ctx.createLinearGradient(74, wishY, 1006, wishY + wishH);
   wishBorder.addColorStop(0, 'rgba(62, 68, 251, 0.8)');
   wishBorder.addColorStop(1, 'rgba(255, 81, 255, 0.8)');
   strokeRoundedRect(ctx, 74, wishY, 932, wishH, 24, wishBorder, 2.2);
 
-  drawPokemonCard(ctx, assets.wishCardImg, data.wishCard, 102, wishY + 18, 136, 190, {
+  drawPokemonCard(ctx, assets.wishCardImg, data.wishCard, 102, wishY + 16, 128, 180, {
     radius: 13,
     borderGradient: 'rgba(246, 190, 69, 0.8)',
     shadowColor: 'rgba(0, 0, 0, 0.5)',
@@ -480,67 +482,72 @@ function renderDestello(ctx, data, assets) {
     accentColor: '#F6BE45',
   });
 
-  drawFittedText(ctx, 'EN 2027 VOY POR...', 274, wishY + 66, {
+  drawFittedText(ctx, 'EN 2027 VOY POR...', 266, wishY + 60, {
     fontFamily: FONT_BODY,
     weight: 800,
-    maxSize: 30,
-    maxWidth: 696,
+    maxSize: 29,
+    maxWidth: 704,
     color: '#F6BE45',
     align: 'left',
   });
 
-  drawFittedText(ctx, data.wishCard?.name || 'Carta soñada 2027', 274, wishY + 132, {
+  drawFittedText(ctx, data.wishCard?.name || 'Carta soñada 2027', 266, wishY + 124, {
     fontFamily: FONT_DISPLAY,
     weight: 400,
-    maxSize: 50,
+    maxSize: 48,
     minSize: 30,
-    maxWidth: 696,
+    maxWidth: 704,
     color: '#FAFAFF',
     align: 'left',
     uppercase: true,
   });
 
-  drawFittedText(ctx, formatCardSubtitle(data.wishCard) || 'Próximo objetivo', 274, wishY + 182, {
+  drawFittedText(ctx, formatCardSubtitle(data.wishCard) || 'Próximo objetivo', 266, wishY + 172, {
     fontFamily: FONT_BODY,
     weight: 700,
-    maxSize: 30,
+    maxSize: 29,
     minSize: 23,
-    maxWidth: 696,
+    maxWidth: 704,
     color: '#E0D9F6',
     align: 'left',
   });
 
-  // Mejor momento + pie grande
-  drawFittedText(ctx, 'LO MEJOR DEL AÑO FUE...', CANVAS_W / 2, 1696, {
+  // Mejor momento
+  drawFittedText(ctx, 'LO MEJOR DEL AÑO FUE...', CANVAS_W / 2, 1612, {
     fontFamily: FONT_BODY,
     weight: 800,
-    maxSize: 27,
+    maxSize: 26,
     color: '#E098FF',
   });
 
-  drawFittedText(ctx, `“${data.momentLabel}”`, CANVAS_W / 2, 1748, {
+  drawFittedText(ctx, `“${data.momentLabel}”`, CANVAS_W / 2, 1660, {
     fontFamily: FONT_BODY,
     weight: 700,
-    maxSize: 36,
-    minSize: 26,
+    maxSize: 34,
+    minSize: 24,
     maxWidth: 930,
     color: '#FAFAFF',
   });
 
-  const lineGrad = ctx.createLinearGradient(160, 1788, 920, 1788);
+  // Cierre unificado: línea firma + frase web + logo abajo al medio SIN SOMBRA
+  const lineGrad = ctx.createLinearGradient(160, 1692, 920, 1692);
   lineGrad.addColorStop(0, 'rgba(62, 68, 251, 0)');
   lineGrad.addColorStop(0.25, '#3E44FB');
   lineGrad.addColorStop(0.75, '#C63FF2');
   lineGrad.addColorStop(1, 'rgba(255, 81, 255, 0)');
   ctx.fillStyle = lineGrad;
-  ctx.fillRect(160, 1786, 760, 3);
+  ctx.fillRect(160, 1690, 760, 3);
 
-  drawFittedText(ctx, 'UCIRÓN TCG  ·  WWW.UCIRONTCG.AR', CANVAS_W / 2, 1844, {
+  drawFittedText(ctx, 'Encontrá las cartas que buscás en www.ucirontcg.ar', CANVAS_W / 2, 1742, {
     fontFamily: FONT_BODY,
-    weight: 800,
-    maxSize: 30,
-    color: '#E5DFF7',
+    weight: 700,
+    maxSize: 31,
+    minSize: 24,
+    maxWidth: 930,
+    color: '#F1EBFF',
   });
+
+  drawCleanLogo(ctx, assets.logos.monoWhite, CANVAS_W / 2, 1768, 82);
 }
 
 // ==========================================================================
@@ -759,19 +766,22 @@ function renderDorada(ctx, data, assets) {
     fontFamily: FONT_BODY,
     weight: 700,
     maxSize: 38,
-    minSize: 26,
+    minSize: 25,
     maxWidth: 868,
     color: '#FAFAFF',
   });
 
-  // Pie de marca con logo oficial mono-blanco SIN SOMBRA
-  drawCleanLogo(ctx, assets.logos.monoWhite, CANVAS_W / 2, 1664, 74);
-  drawFittedText(ctx, 'UCIRÓN TCG  ·  WWW.UCIRONTCG.AR', CANVAS_W / 2, 1810, {
+  // Cierre unificado: frase web arriba + logo oficial mono-blanco abajo al medio SIN SOMBRA
+  drawFittedText(ctx, 'Encontrá las cartas que buscás en www.ucirontcg.ar', CANVAS_W / 2, 1696, {
     fontFamily: FONT_BODY,
-    weight: 800,
-    maxSize: 30,
-    color: '#F1DDF7',
+    weight: 700,
+    maxSize: 31,
+    minSize: 24,
+    maxWidth: 910,
+    color: '#F5E4FA',
   });
+
+  drawCleanLogo(ctx, assets.logos.monoWhite, CANVAS_W / 2, 1730, 84);
 }
 
 // ==========================================================================
@@ -806,12 +816,12 @@ function renderAnalisis(ctx, data, assets) {
   topBarGrad.addColorStop(1, '#3DFF5C');
   fillRoundedRect(ctx, 74, 74, 932, 12, 4, topBarGrad);
 
-  // Encabezado grande y limpio
+  // Encabezado grande y limpio (logo va al pie igual en los 3 diseños)
   drawFittedText(ctx, 'MI RESUMEN 2026', 74, 142, {
     fontFamily: FONT_BODY,
     weight: 800,
     maxSize: 30,
-    maxWidth: 660,
+    maxWidth: 932,
     color: '#3DFF5C',
     align: 'left',
   });
@@ -819,9 +829,9 @@ function renderAnalisis(ctx, data, assets) {
   drawFittedText(ctx, data.trainerName, 74, 224, {
     fontFamily: FONT_DISPLAY,
     weight: 400,
-    maxSize: 72,
-    minSize: 40,
-    maxWidth: 650,
+    maxSize: 74,
+    minSize: 42,
+    maxWidth: 932,
     color: '#FAFAFF',
     align: 'left',
     uppercase: true,
@@ -833,20 +843,11 @@ function renderAnalisis(ctx, data, assets) {
     weight: 800,
     maxSize: 33,
     minSize: 24,
-    maxWidth: 650,
+    maxWidth: 932,
     color: '#FDE047',
     align: 'left',
     uppercase: true,
   });
-
-  // Logo oficial mono-blanco en esquina superior derecha SIN SOMBRA
-  if (assets.logos.monoWhite) {
-    const logoH = 84;
-    const logoW = logoH * (assets.logos.monoWhite.width / assets.logos.monoWhite.height);
-    ctx.save();
-    ctx.drawImage(assets.logos.monoWhite, 1006 - logoW, 128, logoW, logoH);
-    ctx.restore();
-  }
 
   // División Pro: Izquierda (Carta Hit 2026) + Derecha (4 bloques grandes de 2 líneas)
   const splitY = 312;
@@ -896,7 +897,7 @@ function renderAnalisis(ctx, data, assets) {
     color: '#C2D8F2',
   });
 
-  // Columna derecha: 4 cajas limpias con SOLO 2 líneas grandes (nada de texto micro)
+  // Columna derecha: 4 cajas limpias con SOLO 2 líneas grandes
   const rightX = 578;
   const rightW = 428;
   const metricGap = 18;
@@ -984,7 +985,6 @@ function renderAnalisis(ctx, data, assets) {
     align: 'left',
   });
 
-  // Barra de hype 2027 con texto bien legible
   drawFittedText(ctx, 'SUERTE CARGADA PARA EL 2027', 346, targetY + 262, {
     fontFamily: FONT_BODY,
     weight: 800,
@@ -1021,22 +1021,24 @@ function renderAnalisis(ctx, data, assets) {
     fontFamily: FONT_DISPLAY,
     weight: 400,
     maxSize: 38,
-    minSize: 25,
+    minSize: 24,
     maxWidth: 860,
     color: '#FAFAFF',
     align: 'left',
     uppercase: true,
   });
 
-  // Pie de marca con barra firma + logo oficial mono-blanco SIN SOMBRA
-  fillRoundedRect(ctx, 74, 1644, 932, 10, 4, topBarGrad);
-  drawCleanLogo(ctx, assets.logos.monoWhite, CANVAS_W / 2, 1678, 72);
-  drawFittedText(ctx, 'UCIRÓN TCG  ·  WWW.UCIRONTCG.AR', CANVAS_W / 2, 1816, {
+  // Cierre unificado: barra firma + frase web + logo abajo al medio SIN SOMBRA
+  fillRoundedRect(ctx, 74, 1642, 932, 10, 4, topBarGrad);
+  drawFittedText(ctx, 'Encontrá las cartas que buscás en www.ucirontcg.ar', CANVAS_W / 2, 1704, {
     fontFamily: FONT_BODY,
-    weight: 800,
-    maxSize: 30,
-    color: '#C2D8F2',
+    weight: 700,
+    maxSize: 31,
+    minSize: 24,
+    maxWidth: 930,
+    color: '#D5E6FA',
   });
+  drawCleanLogo(ctx, assets.logos.monoWhite, CANVAS_W / 2, 1734, 84);
 }
 
 // ==========================================================================

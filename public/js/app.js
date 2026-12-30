@@ -62,6 +62,7 @@ const FAV_SET_OPTIONS = [
 ];
 
 const MOMENT_OPTIONS = [
+  { id: 'comunidad', label: 'Conocer y ser parte de la mejor comunidad de la isla' },
   { id: 'hit', label: 'Abrir un sobre y compartir el hit en el grupo' },
   { id: 'trade', label: 'Cambiar cartas con la banda de la comunidad' },
   { id: 'juntada', label: 'Las Pokéjuntadas y torneos presenciales' },
